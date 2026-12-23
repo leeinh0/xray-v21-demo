@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>이해도 X-Ray | 동시 시연</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e4e7ef;color:#182033;font:14px system-ui,sans-serif;height:100dvh;display:flex;flex-direction:column}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:9px 16px;background:white;border-bottom:1px solid #e4e7ef}
+a{color:#5345d2;font-weight:800;text-decoration:none}span{color:#657085;font-size:13px}
+div{display:flex;gap:4px}button{background:#f1efff;color:#4437bd;border:0;border-radius:9px;font:inherit;font-weight:700;padding:8px 13px;cursor:pointer}
+button[aria-pressed=true]{background:#5345d2;color:white}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(360px,27vw,460px);gap:3px;min-height:0;flex:1;grid-template-rows:100%}
+iframe{width:100%;height:100%;border:0;background:white}
+main.single{grid-template-columns:100%}
+@media(max-width:760px){span{display:none}nav{padding:8px}button{padding:8px}}
+@media(max-width:999px){button[value=both]{display:none}}
+</style></head>
+<body><nav><a id="home" href="index.html">← X-Ray</a><span>교수자 화면에서 주제를 선택한 뒤 수강생으로 응답해 보세요.</span>
+<div><button value="both">나란히</button><button value="teacher">교수자</button><button value="student">수강생</button></div></nav>
+<main><iframe title="교수자 강의실"></iframe><iframe title="수강생 강의실"></iframe></main>
+<script>
+const params=new URLSearchParams(location.search);
+const query=new URLSearchParams({room:params.get('room')||'stage'});
+document.querySelector('#home').href='index.html?'+query;
+const main=document.querySelector('main');
+const [teacher,student]=document.querySelectorAll('iframe');
+teacher.src='teacher.html?'+query;
+if(params.has('student'))query.set('student',params.get('student'));
+student.src='student.html?'+query;
+const narrow=matchMedia('(max-width:999px)');
+const buttons=document.querySelectorAll('button');
+function show(mode){
+  main.classList.toggle('single',mode!=='both');
+  teacher.hidden=mode==='student';
+  student.hidden=mode==='teacher';
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(mode===b.value)));
+}
+buttons.forEach(b=>b.onclick=()=>show(b.value));
+function adapt(){show(narrow.matches?'teacher':'both')}
+narrow.addEventListener('change',adapt);
+adapt();
+</script></body></html>

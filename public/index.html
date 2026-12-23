@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>X-Ray | 강의 화면 선택</title>
+  <style>
+    :root{--canvas:#f5f6f9;--paper:#fff;--ink:#182033;--muted:#657085;--line:#e4e7ef;--primary:#5345d2;--primary-soft:#f1efff;--green:#14765c;--rose:#ad3456}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--canvas);color:var(--ink);font-family:"Pretendard","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",Arial,sans-serif;font-size:14px;line-height:1.5;letter-spacing:-.025em;min-height:100vh;display:flex;flex-direction:column}
+    a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid #9589f2;outline-offset:4px}
+    .topbar{min-height:68px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1176px) / 2));gap:16px}
+    .brand{display:flex;align-items:center;gap:9px;font-size:23px;font-weight:850;letter-spacing:-1.2px;color:var(--primary)}
+    .brand-mark{width:28px;height:28px;border-radius:8px;background:var(--primary);position:relative}
+    .brand-mark:before,.brand-mark:after{content:"";position:absolute;left:6px;top:12px;width:16px;height:4px;border-radius:6px;background:white;transform:rotate(45deg)}
+    .brand-mark:after{transform:rotate(-45deg)}
+    .mode{color:var(--muted);font-size:12px;white-space:nowrap}
+    main{width:min(100%,1100px);padding:clamp(36px,7.2vh,92px) 24px 40px;margin:auto;flex:1;display:flex;flex-direction:column;justify-content:center}
+    .intro{max-width:720px;margin:0 auto 35px;text-align:center}
+    .intro h1{font-size:clamp(27px,4vw,43px);line-height:1.24;letter-spacing:-.065em;margin:0 0 12px;font-weight:850;word-break:keep-all}
+    .intro p{margin:0;font-size:15px;color:var(--muted);word-break:keep-all}
+    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+    .role{display:flex;flex-direction:column;border:1px solid var(--line);background:var(--paper);border-radius:18px;overflow:hidden;box-shadow:0 3px 12px #1e245506;transition:transform .2s,border-color .2s,box-shadow .2s}
+    .role:hover{transform:translateY(-3px);border-color:#b8b0f3;box-shadow:0 10px 30px #39329c0d}
+    .preview{height:clamp(174px,23vw,254px);background:#f8f8fc;padding:22px 25px 0;position:relative;overflow:hidden;display:flex;justify-content:center;align-items:flex-end;border-bottom:1px solid var(--line)}
+    .desktop-frame{width:100%;height:100%;background:#fff;border:1px solid #dedfee;border-radius:12px 12px 0 0;box-shadow:0 5px 28px #25305810;overflow:hidden;max-width:390px}
+    .frame-bar{height:29px;border-bottom:1px solid #eceef4;padding:0 10px;display:flex;align-items:center;gap:7px;font-size:9px;color:var(--muted)}
+    .frame-wordmark{font-size:12px;color:var(--primary);font-weight:850;letter-spacing:-.5px}.frame-live{margin-left:auto;border-radius:12px;padding:3px 7px;font-size:8px;color:var(--primary);background:var(--primary-soft);white-space:nowrap}
+    .mini-title{padding:8px 11px 4px;font-size:13px;font-weight:850;color:#20263c}
+    .desktop-content{padding:2px 9px 9px;display:grid;grid-template-columns:1.7fr 1fr;gap:7px;height:calc(100% - 59px)}
+    .mini-map,.mini-stats{border:1px solid #e6e7ef;border-radius:7px;min-width:0;overflow:hidden;background:white}
+    .mini-head{font-size:8px;font-weight:750;padding:5px 7px;border-bottom:1px solid #edf0f5;color:#404a5f;white-space:nowrap}
+    .graph{height:calc(100% - 20px);min-height:85px;position:relative;background:radial-gradient(circle,#e8e9f3 .8px,transparent .8px);background-size:10px 10px;isolation:isolate}
+    .graph svg{position:absolute;width:100%;height:100%;inset:0;z-index:-1}
+    .node{position:absolute;transform:translate(-50%,-50%);border:1px solid #dce1eb;border-radius:5px;padding:4px 7px;color:#434d61;font-size:8px;font-weight:750;background:white;white-space:nowrap;box-shadow:0 1px 3px #28336605}
+    .node.core{top:48%;left:28%;color:white;background:var(--primary);border-color:var(--primary);font-weight:800}
+    .node.side1{top:22%;left:73%}.node.side2{top:49%;left:73%;background:var(--primary-soft);border-color:var(--primary);color:var(--primary)}.node.side3{top:77%;left:73%}
+    .mini-stats{padding:7px}.stat-label{font-size:8px;color:var(--muted)}.stat-topic{font-size:10px;font-weight:800;margin:3px 0 7px;color:var(--ink)}
+    .scores{display:grid;grid-template-columns:1fr 1fr;gap:3px}.score{padding:5px 3px;border-radius:4px;text-align:center;background:#eef8f4;color:var(--green);font-size:7px;white-space:nowrap}.score b{display:block;font-size:16px;line-height:1.2}.score.no{background:#fdf1f4;color:var(--rose)}
+    .rank-title{font-size:8px;font-weight:800;margin:9px 0 3px}.rank{display:flex;justify-content:space-between;font-size:8px;color:#4e586b;padding:3px 0;border-top:1px solid #edf0f5;white-space:nowrap}.rank strong{color:var(--rose)}
+    .phone{height:100%;width:min(188px,56%);border:1px solid #dfe0ed;border-radius:19px 19px 0 0;background:#fff;box-shadow:0 5px 28px #25305812;overflow:hidden;padding:9px 9px 0}
+    .phone-nav{display:flex;justify-content:space-between;align-items:center;padding-bottom:6px;border-bottom:1px solid #edf0f4}.phone-nav span{font-size:8px;color:var(--muted)}
+    .phone-title{font-size:11px;font-weight:850;margin:6px 1px;color:#20263c}.phone-map{border:1px solid #e6e7ef;border-radius:5px;height:72px;overflow:hidden}.phone-map .graph{height:100%;min-height:0}.phone-map .node{font-size:7px;padding:3px 4px}.phone-topic{border:1px solid #e6e7ef;border-radius:6px;margin:6px 0;padding:5px 6px;font-size:9px;font-weight:850}.phone-topic small{display:block;color:var(--primary);font-size:7px;margin-bottom:2px}
+    .phone-votes{display:grid;grid-template-columns:1fr 1fr;gap:4px}.phone-vote{font-weight:750;font-size:8px;text-align:center;border:1px solid #e0e9e4;border-radius:5px;padding:6px 0;background:#eef8f4;color:var(--green)}.phone-vote.no{background:#fdf1f4;color:var(--rose);border-color:#f4dce5}
+    .card-body{padding:24px 26px 26px;display:flex;flex-direction:column;flex:1;align-items:start}
+    .role-title{display:flex;align-items:center;gap:9px;margin:0 0 8px;font-size:24px;font-weight:850;line-height:1.3;letter-spacing:-.06em}
+    .role-title .type{font-size:12px;font-weight:750;color:var(--primary);background:var(--primary-soft);border-radius:6px;padding:3px 7px;letter-spacing:-.025em}
+    .role-desc{font-size:14px;color:var(--muted);line-height:1.6;margin:0 0 25px;max-width:350px;word-break:keep-all}
+    .open{margin-top:auto;display:flex;justify-content:space-between;align-items:center;width:100%;font-weight:750;font-size:14px;border:1px solid var(--primary);background:var(--primary);color:#fff;border-radius:9px;padding:12px 15px;transition:background .2s}
+    .open.alt{background:#fff;border-color:#d9d5fa;color:var(--primary)}.role:hover .open{background:#4436ba}.role:hover .open.alt{background:var(--primary-soft)}
+    .arrow{width:15px;height:12px;position:relative}.arrow:before{content:"";position:absolute;left:0;top:5px;width:14px;height:1.8px;background:currentColor;border-radius:3px}.arrow:after{content:"";position:absolute;right:1px;top:2px;width:7px;height:7px;border-top:1.8px solid currentColor;border-right:1.8px solid currentColor;transform:rotate(45deg)}
+    footer{text-align:center;padding:20px 20px 30px;color:var(--muted);font-size:12px;word-break:keep-all}
+    /* Keep the role cards compact and centered, even on a wide desktop. */
+    body{min-height:100vh;min-height:100svh}
+    .topbar{flex-shrink:0;padding:0 clamp(24px,3vw,56px)}
+    main{width:min(100%,1240px);margin:0 auto;padding:clamp(24px,4vh,40px) clamp(20px,3vw,32px) 24px;justify-content:center;min-width:0}
+    .intro{max-width:900px;margin:0 auto clamp(20px,3vh,30px)}
+    .cards{flex:0 0 auto;align-items:stretch;gap:clamp(16px,2vw,24px);min-width:0}
+    .role{min-width:0}
+    .preview{flex:1;height:auto;min-height:clamp(240px,31vh,340px);padding:clamp(20px,3vw,42px) clamp(20px,3vw,42px) 0;align-items:stretch}
+    .desktop-frame{max-width:none;height:auto;min-width:0;display:flex;flex-direction:column}
+    .frame-bar{height:auto;min-height:37px;flex-shrink:0;padding:5px 12px;font-size:clamp(9px,.88vw,13px)}
+    .frame-wordmark{font-size:clamp(13px,1.35vw,20px)}
+    .frame-live{font-size:clamp(9px,.8vw,12px)}
+    .mini-title{padding:11px 13px 7px;font-size:clamp(14px,1.6vw,24px)}
+    .desktop-content{flex:1;min-height:0;height:auto;padding:3px 12px 12px;gap:9px}
+    .mini-map{display:flex;flex-direction:column}
+    .mini-head{padding:7px 9px;font-size:clamp(9px,.95vw,14px)}
+    .desktop-content .graph{flex:1;height:auto;min-height:118px}
+    .desktop-content .node{font-size:clamp(8px,.92vw,15px);padding:6px 8px}
+    .mini-stats{padding:clamp(8px,1vw,15px)}
+    .stat-label,.rank-title,.rank{font-size:clamp(9px,.9vw,14px)}
+    .stat-topic{font-size:clamp(12px,1.25vw,18px);margin:6px 0 12px}
+    .score{font-size:clamp(8px,.85vw,12px);padding:7px 3px}.score b{font-size:clamp(18px,2.1vw,31px)}
+    .rank-title{margin:16px 0 5px}.rank{padding:6px 0;gap:4px}
+    .phone{height:auto;width:min(300px,70%);display:flex;flex-direction:column;padding:14px 13px 10px}
+    .phone-nav{padding-bottom:9px}.phone-nav span{font-size:11px}
+    .phone-title{font-size:16px;margin:11px 2px 9px}
+    .phone-map{flex:1;min-height:100px;height:auto}.phone-map .node{font-size:clamp(8px,.87vw,12px);padding:5px 6px}
+    .phone-topic{margin:9px 0;padding:9px 10px;font-size:13px}.phone-topic small{font-size:10px}
+    .phone-vote{font-size:11px;padding:9px 0}
+    .card-body{flex:1 0 auto;padding:clamp(19px,1.8vw,24px)}
+    .role-title{font-size:22px}
+    .role-desc{max-width:none;margin-bottom:18px}
+    footer{flex-shrink:0;padding:13px 20px 20px}
+    @media(max-width:850px){.topbar{min-height:61px;padding:0 17px}.brand{font-size:21px}.brand-mark{width:26px;height:26px}.brand-mark:before,.brand-mark:after{left:5px;top:11px}.mode{font-size:11px;white-space:normal;line-height:1.3;text-align:right}main{padding:35px 16px 12px;justify-content:flex-start}.intro{margin-bottom:23px}.intro h1{font-size:29px}.intro p{font-size:13px}.cards{flex:0 0 auto;grid-template-columns:1fr;gap:16px}.preview{flex:0 0 auto;height:210px;min-height:0;padding:16px 22px 0}.desktop-frame{max-width:500px}.desktop-content .node{font-size:9px;padding:4px 6px}.desktop-content .graph{min-height:0}.frame-bar{min-height:28px;padding:3px 8px;gap:5px;font-size:9px}.mini-title{padding:6px 9px 4px;font-size:13px}.desktop-content{padding:2px 8px 8px;gap:6px}.mini-head{font-size:9px;padding:5px 6px}.mini-stats{padding:7px}.stat-topic{margin:4px 0 7px}.rank-title{margin:8px 0 3px}.rank{padding:3px 0}.phone{width:190px;padding:10px 9px 6px}.phone-nav{padding-bottom:6px}.phone-nav span{font-size:9px}.phone-title{font-size:12px;margin:5px 1px}.phone-map{min-height:62px}.phone-map .node{font-size:7px;padding:3px 4px}.phone-topic{margin:6px 0;padding:5px 6px;font-size:10px}.phone-topic small{font-size:8px}.phone-vote{font-size:9px;padding:6px 0}.card-body{padding:20px 21px 22px}.role-title{font-size:22px}.role-desc{font-size:13px;margin-bottom:18px}footer{padding:20px 16px}}
+    @media(max-width:380px){.preview{height:195px;padding-left:10px;padding-right:10px}.score b{font-size:14px}.desktop-content .node{font-size:8px;padding:3px 5px}.desktop-content{grid-template-columns:1.5fr 1fr}.mini-stats{padding:5px}.rank-title,.rank,.stat-label{font-size:8px}.stat-topic{font-size:10px}}
+    @media(prefers-reduced-motion:reduce){.role,.open{transition:none}.role:hover{transform:none}}
+      /* Dedicated review view only: the iframe triggers the real mobile breakpoints. */
+    body.mobile-review{background:#e9ebf2;display:grid;grid-template-rows:minmax(0,1fr);height:100vh;height:100dvh;min-height:0;overflow:hidden}
+    .mobile-review-stage{display:flex;align-items:center;justify-content:center;min-height:0;min-width:0;padding:12px 8px}
+    .mobile-review-frame{display:block;width:390px;max-width:100%;height:844px;max-height:100%;border:1px solid #d5d8e5;border-radius:14px;background:#fff;box-shadow:0 10px 35px #222a4815}
+    @media(max-width:420px){.mobile-review-stage{padding:0}.mobile-review-frame{width:100%;max-width:none;border-radius:0;border:0}}
+    .desktop-review-stage{overflow:hidden;display:flex;align-items:flex-start;justify-content:center;padding:0}
+    .desktop-review-canvas{position:relative;overflow:hidden;flex:none}
+    .desktop-review-frame{position:absolute;inset:0;display:block;border:0;transform-origin:top left;background:#fff}
+    @media(min-width:851px) and (max-height:980px){body:not(.mobile-review) footer{padding:11px 20px}}
+    /* B: coordinated role illustrations, rendered with local HTML/CSS. */
+    .role-preview{flex:0 0 auto;height:clamp(215px,30vh,300px);min-height:0;background:#f5f3ff;align-items:center;justify-content:center;padding:16px}
+    .role-illustration{width:min(100%,420px,calc(1.84 * (clamp(215px,30vh,300px) - 32px)));aspect-ratio:1.84;position:relative;isolation:isolate;flex:none}
+    .role-illustration div,.role-illustration span,.role-illustration i{position:absolute;display:block}
+    .scene-halo{width:78%;height:91%;left:11%;top:1%;border-radius:50%;background:#eae6fc;z-index:-2}
+    .scene-floor{height:5%;width:84%;left:8%;bottom:2%;border-radius:50%;background:#dcd8f3;z-index:-1}
+    .teaching-board{left:41%;top:8%;width:53%;height:69%;border-radius:4% / 6%;border:2px solid #d6d1ea;background:#fff;box-shadow:0 7px 18px #40368d12;z-index:1}
+    .board-top{left:7%;right:7%;top:8%;height:8%;border-bottom:1px solid #efedf6}
+    .board-top i{width:3%;height:42%;top:2%;border-radius:100%;background:#d8d3ef}
+    .board-top i:nth-child(2){left:5%}.board-top i:nth-child(3){left:10%}
+    .board-map{left:8%;top:22%;width:84%;height:52%}
+    .board-dot{width:23%;height:28%;border-radius:16%;background:#eae7fa;border:1px solid #c9c0f2}
+    .board-dot.main-dot{left:7%;top:35%;background:#6554db;border-color:#6554db;width:30%;height:35%}
+    .main-dot i{width:54%;height:9%;background:#fff9;left:23%;top:34%;border-radius:3px}
+    .main-dot i:nth-child(2){width:38%;left:31%;top:56%}
+    .first-dot{left:70%;top:1%}.second-dot{left:70%;top:37%}.third-dot{left:70%;top:73%}
+    .board-dot.active-dot{background:#ded9ff;border:1.5px solid #6554db}
+    .board-line{height:2px;background:#c7bfeb;left:35%;width:39%;top:51%;transform-origin:left center;border-radius:2px}
+    .board-line.one{transform:rotate(-24deg);width:41%}.board-line.two{background:#6554db}.board-line.three{transform:rotate(24deg);width:41%}
+    .board-bars{left:9%;right:9%;height:8%;bottom:10%}
+    .board-bars i{height:100%;border-radius:3px;background:#ece9f8;left:0;width:24%}
+    .board-bars i:nth-child(2){left:27%;background:#d5cdfb;width:45%}.board-bars i:nth-child(3){left:75%;width:25%;background:#eae7f4}
+    .board-leg{width:2.3%;height:21%;top:75%;border-radius:8px;background:#b7b0de;z-index:0;transform-origin:top}
+    .leg-one{left:50%;transform:rotate(10deg)}.leg-two{left:85%;transform:rotate(-10deg)}
+    .figure{--skin:#e7b89c;--hair:#33324a;--shirt:#6655d7}
+    .teacher-figure{left:13%;top:9%;width:32%;height:87%;z-index:2}
+    .figure-face{width:34%;height:25%;top:3%;left:33%;border-radius:43% 45% 47% 42%;background:var(--skin);z-index:5;box-shadow:inset -3px -2px 0 #b7816920}
+    .figure-hair{width:38%;height:16%;left:30%;top:1%;border-radius:68% 56% 23% 20%;background:var(--hair);z-index:6;transform:rotate(-10deg)}
+    .figure-hair:after{content:"";position:absolute;left:1%;top:60%;width:17%;height:85%;border-radius:0 0 45% 45%;background:var(--hair)}
+    .figure-eye{width:5%;height:5%;top:44%;left:70%;border-radius:50%;background:#373245}
+    .figure-eye:after{content:"";position:absolute;width:100%;height:100%;left:-450%;background:#373245;border-radius:50%}
+    .figure-smile{width:18%;height:10%;border-bottom:1.5px solid #a66b59;border-radius:0 0 50% 50%;top:66%;left:56%}
+    .figure-neck{width:14%;height:12%;left:43%;top:23%;background:var(--skin);border-radius:0 0 35% 35%;z-index:2}
+    .figure-body{left:14%;top:30%;width:72%;height:39%;border-radius:22% 22% 7% 7%;background:var(--shirt);z-index:3;box-shadow:inset -7px 0 0 #392b9f19}
+    .shirt-detail{width:23%;height:12%;left:38%;top:0;background:#f2edff;border-radius:0 0 45% 45%}
+    .figure-arm{background:var(--shirt);border-radius:100px;z-index:4}
+    .figure-hand{background:var(--skin);border-radius:45%;z-index:5}
+    .teacher-figure .resting-arm{width:18%;height:37%;top:34%;left:9%;transform:rotate(13deg);transform-origin:top}
+    .teacher-figure .resting-hand{width:15%;height:9%;top:65%;left:1%;transform:rotate(13deg)}
+    .pointing-arm{width:18%;height:40%;top:34%;left:76%;transform:rotate(-61deg);transform-origin:top center}
+    .pointing-hand{top:44%;left:114%;width:22%;height:8%;transform:rotate(-28deg)}
+    .pointing-hand:after{content:"";position:absolute;width:14%;height:180%;left:90%;top:-101%;border-radius:2px;background:var(--skin);transform:rotate(-68deg)}
+    .figure-leg{height:28%;width:27%;top:64%;border-radius:0 0 10px 10px;background:#38364f;z-index:1}
+    .left-leg{left:20%;transform:rotate(4deg)}.right-leg{left:54%;transform:rotate(-4deg)}
+    .figure-shoe{width:31%;height:7%;bottom:2%;border-radius:52% 18% 18% 19%;background:#303047;z-index:2}
+    .left-shoe{left:11%}.right-shoe{left:55%;transform:scaleX(-1)}
+    .study-scene .scene-halo{width:77%;left:11%}
+    .chair-back{left:31%;top:39%;width:30%;height:43%;border-radius:50% 45% 0 0;background:#d8d2f5;z-index:0}
+    .chair-leg{left:37%;top:78%;width:3%;height:18%;border-radius:5px;background:#c3bce8;transform:rotate(8deg)}
+    .student-figure{left:26%;top:7%;width:47%;height:84%;z-index:auto;--shirt:#7766df;--hair:#36344c}
+    .student-figure .figure-face{width:32%;height:25%;left:35%;transform:rotate(12deg)}
+    .student-figure .figure-eye{top:54%;left:71%}
+    .student-figure .figure-smile{top:73%}
+    .student-figure .figure-hair{width:36%;height:18%;top:0;left:33%;transform:rotate(7deg);border-radius:65% 60% 25% 30%}
+    .student-figure .figure-hair:after{left:0;width:17%;height:94%}
+    .student-figure .figure-body{height:46%;top:30%;width:64%;left:19%;border-radius:21% 21% 12% 12%}
+    .student-figure .resting-arm{left:18%;top:35%;width:17%;height:40%;transform:rotate(-27deg);transform-origin:top}
+    .student-figure .resting-hand{left:33%;top:70%;width:18%;height:9%;transform:rotate(8deg);z-index:7}
+    .writing-arm{left:73%;top:35%;width:18%;height:40%;transform:rotate(35deg);transform-origin:top center}
+    .writing-hand{left:58%;top:67%;width:19%;height:9%;transform:rotate(-23deg);z-index:9}
+    .study-pencil{left:66%;top:52%;width:3.2%;height:28%;background:linear-gradient(90deg,#d6a564 0 38%,#e7bc80 38% 100%);border-radius:2px 2px 0 0;transform:rotate(-32deg);transform-origin:center 76%;z-index:8}
+    .study-pencil:after{content:"";position:absolute;left:0;top:99%;width:100%;height:17%;background:linear-gradient(#e7b89c 0 68%,#494257 68%);clip-path:polygon(0 0,100% 0,50% 100%)}
+    .study-desk{width:76%;height:6%;top:78%;left:12%;background:#c3b9eb;border-radius:7px;box-shadow:0 3px 0 #aaa0dc;z-index:4}
+    .desk-leg{top:84%;height:14%;width:2.6%;background:#b7aedf;border-radius:4px;z-index:2}
+    .desk-leg-left{left:16%}.desk-leg-right{left:81%}
+    .study-book{left:35%;top:61%;width:38%;height:21%;z-index:6}
+    .book-page{width:50%;height:91%;top:0;background:#fff;border:.7px solid #ded8ee;border-radius:7% 10% 8% 5%;box-shadow:0 2px 0 #a99dda,0 4px 0 #8271c4}
+    .book-page.left{left:0;transform:skewY(8deg);transform-origin:right center}
+    .book-page.right{left:50%;transform:skewY(-8deg);transform-origin:left center}
+    .book-page i{left:14%;width:70%;height:5%;top:22%;background:#dcd5ef;border-radius:3px}
+    .book-page i:nth-child(2){top:43%;width:62%}.book-page i:nth-child(3){top:64%;width:73%}
+    .book-page.right i:first-child{width:35%;background:#b7a9ea}
+    .textbook-stack{left:14%;top:60%;width:21%;height:18%;z-index:5}
+    .textbook-stack i{height:31%;width:100%;left:0;bottom:0;background:#9482dd;border-radius:4px;box-shadow:0 1px 0 #7464b7}
+    .textbook-stack i:before{content:"";position:absolute;left:10%;right:4%;top:17%;bottom:17%;background:#fff;border-radius:1px 3px 3px 1px}
+    .textbook-stack i:nth-child(2){bottom:34%;left:4%;width:92%;background:#c1b4ee;box-shadow:0 1px 0 #a49ad0}
+    .textbook-stack i:nth-child(3){bottom:68%;left:8%;width:83%;background:#7461d0;transform:rotate(-5deg)}
+    .role:hover .role-illustration{transform:translateY(-2px);transition:transform .2s ease}
+    @media(max-width:850px){main{max-width:520px;padding:26px 16px 12px;justify-content:flex-start}.intro{margin-bottom:20px}.cards{gap:14px}.role-preview{height:160px;padding:12px 18px;align-items:center;background:#f5f3ff}.role-illustration{width:min(100%,248px);aspect-ratio:1.84}.card-body{padding:16px 18px 18px}.role-title{font-size:21px}.role-desc{margin-bottom:14px}.open{min-height:44px}}
+    @media(max-width:380px){.role-preview{height:148px}.role-illustration{width:min(100%,224px)}}
+    @media(prefers-reduced-motion:reduce){.role:hover .role-illustration{transform:none;transition:none}}
+#together{display:table;margin:0 auto 10px;background:var(--primary);color:white;padding:12px 22px;font-size:14px;font-weight:700;text-decoration:none;border-radius:12px}#together:hover{background:#4034ac}</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span>X-Ray</div>
+    <div class="mode">이해도 X-Ray · 브라우저 시연</div>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="select-title">
+      <h1 id="select-title">환영합니다!</h1>
+      <p>교수자와 수강생이 보는 강의 화면을 선택하세요.</p>
+    </section>
+    <section class="cards" aria-label="강의 역할 선택">
+      <a class="role" href="auth.html?role=teacher&amp;demo=1" data-role="teacher" target="_top" aria-label="교수자 로그인">
+                <div class="preview role-preview teacher-preview" aria-hidden="true">
+          <div class="role-illustration classroom">
+            <div class="scene-halo"></div><div class="scene-floor"></div>
+            <div class="teaching-board">
+              <div class="board-top"><i></i><i></i><i></i></div>
+              <div class="board-map">
+                <span class="board-line one"></span><span class="board-line two"></span><span class="board-line three"></span>
+                <span class="board-dot main-dot"><i></i><i></i></span>
+                <span class="board-dot first-dot"></span><span class="board-dot second-dot active-dot"></span><span class="board-dot third-dot"></span>
+              </div>
+              <div class="board-bars"><i></i><i></i><i></i></div>
+            </div>
+            <div class="board-leg leg-one"></div><div class="board-leg leg-two"></div>
+            <div class="teacher-figure figure">
+              <div class="figure-leg left-leg"></div><div class="figure-leg right-leg"></div>
+              <div class="figure-shoe left-shoe"></div><div class="figure-shoe right-shoe"></div>
+              <div class="figure-neck"></div><div class="figure-body"><i class="shirt-detail"></i></div>
+              <div class="figure-arm resting-arm"></div><div class="figure-hand resting-hand"></div>
+              <div class="figure-arm pointing-arm"></div><div class="figure-hand pointing-hand"></div>
+              <div class="figure-face"><i class="figure-eye"></i><i class="figure-smile"></i></div>
+              <div class="figure-hair"></div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h2 class="role-title">교수자 <span class="type">강의 관리</span></h2>
+          <p class="role-desc">개념 지도에서 강의 주제를 선택하고 수강생의 이해도와 의견을 확인합니다.</p>
+          <span class="open">교수자 로그인 <span class="arrow" aria-hidden="true"></span></span>
+        </div>
+      </a>
+      <a class="role" href="auth.html?role=student&amp;demo=1" data-role="student" target="_top" aria-label="수강생 로그인">
+                <div class="preview role-preview student-preview" aria-hidden="true">
+          <div class="role-illustration study-scene">
+            <div class="scene-halo"></div><div class="scene-floor"></div>
+            <div class="chair-back"></div><div class="chair-leg"></div>
+            <div class="student-figure figure">
+              <div class="figure-neck"></div><div class="figure-body"><i class="shirt-detail"></i></div>
+              <div class="figure-arm resting-arm"></div><div class="figure-hand resting-hand"></div>
+              <div class="figure-arm writing-arm"></div><div class="study-pencil"></div><div class="figure-hand writing-hand"></div>
+              <div class="figure-face"><i class="figure-eye"></i><i class="figure-smile"></i></div>
+              <div class="figure-hair"></div>
+            </div>
+            <div class="study-desk"></div>
+            <div class="desk-leg desk-leg-left"></div><div class="desk-leg desk-leg-right"></div>
+            <div class="textbook-stack"><i></i><i></i><i></i></div>
+            <div class="study-book">
+              <span class="book-page left"><i></i><i></i><i></i></span>
+              <span class="book-page right"><i></i><i></i><i></i></span>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h2 class="role-title">수강생 <span class="type">강의 참여</span></h2>
+          <p class="role-desc">현재 설명 중인 개념을 확인하고 이해 여부와 궁금한 점을 전달합니다.</p>
+          <span class="open">수강생 로그인 <span class="arrow" aria-hidden="true"></span></span>
+        </div>
+      </a>
+    </section>
+  </main>
+  <footer><a id="together" href="demo.html">교수자와 수강생 화면 함께 열기 ↗</a><a href="admin-login.html">관리자·학과장 시연 로그인</a> · <a href="legacy.html">기존 V1.14 미리보기</a> · V2.1 가상 계정 전용</footer>
+<script>
+// Two review URLs share the same responsive pages, without duplicating the UI.
+const reviewParams = new URLSearchParams(location.search);
+const reviewMode = reviewParams.get('view');
+const reviewRoom = reviewParams.get('room');
+const embeddedPreview = reviewParams.get('preview');
+if (!reviewMode && (embeddedPreview === 'desktop' || embeddedPreview === 'mobile')) {
+  document.querySelectorAll('a.role').forEach(link => {
+    const dest = new URL('index.html', location.href);
+    dest.searchParams.set('view', embeddedPreview);
+    dest.searchParams.set('screen', 'login');
+    dest.searchParams.set('role', link.dataset.role);
+    link.href = dest.pathname + dest.search;
+  });
+}
+if (reviewRoom) {
+  document.querySelectorAll('a.role, #together').forEach(link => {
+    const dest = new URL(link.getAttribute('href'), location.href);
+    dest.searchParams.set('room', reviewRoom);
+    link.href = dest.pathname + dest.search;
+  });
+}
+if (reviewMode === 'mobile' || reviewMode === 'desktop') {
+  const isMobile = reviewMode === 'mobile';
+  const mode = isMobile ? '스마트폰' : '데스크톱';
+  document.title = 'X-Ray | ' + mode + ' 미리보기';
+  document.body.className = 'mobile-review';
+  const stage = document.createElement('div');
+  stage.className = 'mobile-review-stage' + (isMobile ? '' : ' desktop-review-stage');
+  const frame = document.createElement('iframe');
+  frame.className = isMobile ? 'mobile-review-frame' : 'desktop-review-frame';
+  const role = reviewParams.get('role');
+  const login = reviewParams.get('screen') === 'login';
+  const lms = reviewParams.get('screen') === 'lms';
+  // An explicit login screen is distinct from the existing role-only legacy URLs.
+  const destination = new URL(lms ? 'lms.html' : login ? 'auth.html' : role === 'teacher' ? 'teacher.html' : role === 'student' ? 'student.html' : 'index.html', location.href);
+  if (lms) {
+    for (const key of ['course','week','page']) {
+      const value = reviewParams.get(key);
+      if (value) destination.searchParams.set(key, value);
+    }
+  } else if (login) {
+    if (role === 'teacher' || role === 'student') destination.searchParams.set('role', role);
+    destination.searchParams.set('demo', '1');
+    destination.searchParams.set('preview', reviewMode);
+  } else if (role !== 'teacher' && role !== 'student') {
+    destination.searchParams.set('preview', reviewMode);
+  }
+  if (reviewRoom) destination.searchParams.set('room', reviewRoom);
+  const student = reviewParams.get('student');
+  if (!login && !lms && role === 'student' && student) destination.searchParams.set('student', student);
+  // Preserve the preview viewport on refresh, without copying auth or QR tokens.
+  if (login || lms) frame.addEventListener('load', () => {
+    try {
+      const child = new URL(frame.contentWindow.location.href);
+      if (child.origin !== location.origin) return;
+      const parent = new URL('index.html', location.href);
+      parent.searchParams.set('view', reviewMode);
+      if (child.pathname === '/lms.html') {
+        parent.searchParams.set('screen', 'lms');
+        for (const key of ['course','week','page']) {
+          const value = child.searchParams.get(key);
+          if (value) parent.searchParams.set(key, value);
+        }
+      } else if (child.pathname === '/auth.html') {
+        parent.searchParams.set('screen', 'login');
+        const childRole = child.searchParams.get('role');
+        if (childRole === 'teacher' || childRole === 'student') parent.searchParams.set('role', childRole);
+      } else if (child.pathname === '/' || child.pathname === '/index.html') {
+        location.replace(parent.pathname + parent.search);
+        return;
+      } else return;
+      history.replaceState(null, '', parent.pathname + parent.search);
+    } catch { /* The child page is the source of truth. */ }
+  });
+  frame.src = destination.pathname + destination.search;
+  frame.title = mode + ' 크기의 X-Ray 웹페이지';
+  if (isMobile) {
+    stage.append(frame);
+    document.body.replaceChildren(stage);
+  } else {
+    const canvas = document.createElement('div');
+    canvas.className = 'desktop-review-canvas';
+    canvas.append(frame);
+    stage.append(canvas);
+    document.body.replaceChildren(stage);
+    const fitDesktop = () => {
+      const w = stage.clientWidth;
+      const h = stage.clientHeight;
+      if (!w || !h) return;
+      const width = w >= 1024 ? w : 1440;
+      const height = w >= 1024 ? h : 900;
+      const scale = Math.min(1, w / width, h / height);
+      canvas.style.width = width * scale + 'px';
+      canvas.style.height = height * scale + 'px';
+      frame.style.width = width + 'px';
+      frame.style.height = height + 'px';
+      frame.style.transform = 'scale(' + scale + ')';
+    };
+    new ResizeObserver(fitDesktop).observe(stage);
+    requestAnimationFrame(fitDesktop);
+  }
+}
+</script>
+</body>
+</html>
+

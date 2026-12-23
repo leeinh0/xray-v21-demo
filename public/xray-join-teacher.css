@@ -1,0 +1,14 @@
+/* Scope: 신규 LMS 교수자 코드 패널 전용. 기존 CSS에 영향 없음. */
+.xray-join-teacher{margin:16px 0 6px;padding:18px;border:1px solid var(--border,#e2e5ed);border-radius:12px;background:#fff;min-width:0}
+.xray-join-teacher [hidden]{display:none!important}
+.xjt-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.xjt-head h3,.xjt-option h4{margin:0 0 5px}.xjt-head p,.xjt-note{font-size:12px;color:var(--muted,#728095);margin:3px 0;line-height:1.55}
+.xjt-state{font-size:12px;white-space:nowrap;background:#efedf8;color:#645c85;padding:6px 10px;border-radius:7px;font-weight:700}
+.xjt-state.xjt-active{background:#e8f5ef;color:#166d54}
+.xjt-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:14px 0}
+.xjt-option{border:1px solid #e2e5ed;min-width:0;border-radius:10px;padding:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px}
+.xjt-qr-frame{height:clamp(150px,24vw,210px);max-width:100%;aspect-ratio:1;display:grid;place-items:center;background:white}
+.xjt-qr-frame canvas{max-width:100%;height:auto;width:100%;image-rendering:pixelated}.xjt-qr-frame p{font-size:12px;color:#728095}
+.xjt-number{font-size:clamp(25px,4.2vw,47px);font-weight:800;letter-spacing:.02em;color:var(--primary,#5948ce);font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.2;padding:15px 0}
+.xjt-copy{min-height:44px}.xjt-summary{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#f4f3fa;padding:12px;border-radius:8px;font-size:14px;color:#615b72}.xjt-summary strong{color:#5948ce;font-size:20px}.xjt-error{font-size:12px;color:#a33656;overflow-wrap:anywhere;margin:8px 0 0}.xjt-error:empty{display:none}
+@media(max-width:550px){.xray-join-teacher{padding:12px}.xjt-grid{grid-template-columns:minmax(0,1fr)}.xjt-number{font-size:38px}.xjt-option{padding:13px}}

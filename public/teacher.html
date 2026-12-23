@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X-Ray | 교수자 화면 시안</title>
+<style>
+:root{--paper:#f5f6f9;--white:#fff;--ink:#182033;--muted:#657085;--line:#e4e7ef;--primary:#5345d2;--primary-soft:#f1efff;--red:#ad3456;--red-soft:#fdf1f4;--green:#14765c;--green-soft:#eef8f4;--radius:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",Arial,sans-serif;font-size:14px;line-height:1.5}button,a{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #9589f2;outline-offset:3px}button:disabled{opacity:.45;cursor:default}a{color:inherit;text-decoration:none}
+.topbar{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;gap:20px}.top-left,.top-right,.brand,.live,.participants,.top-link{display:flex;align-items:center;gap:10px}.brand{gap:9px;font-size:23px;font-weight:850;letter-spacing:-1.2px;color:var(--primary)}.brand-mark{width:28px;height:28px;border-radius:8px;background:var(--primary);position:relative}.brand-mark:before,.brand-mark:after{content:"";position:absolute;left:6px;top:12px;width:16px;height:4px;border-radius:6px;background:white;transform:rotate(45deg)}.brand-mark:after{transform:rotate(-45deg)}.bar-divider{height:24px;width:1px;background:var(--line);margin:0 9px}.course{font-weight:700}.live{font-size:12px;color:var(--primary);background:var(--primary-soft);padding:5px 10px;border-radius:20px;font-weight:700;white-space:nowrap}.dot{width:7px;height:7px;border-radius:50%;background:var(--primary);display:inline-block}.participants{font-size:13px;color:var(--muted);white-space:nowrap}.participants b{color:var(--ink)}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#f0f1f7;font-weight:700;color:var(--muted)}.demo{font-size:11px;color:#8b92a1;padding:5px 9px;border:1px solid var(--line);background:#fbfcfe;border-radius:6px;white-space:nowrap}
+.shell{max-width:1600px;margin:auto;padding:27px 34px 30px}.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}.eyebrow{color:var(--muted);font-size:12px;font-weight:650;letter-spacing:.02em;margin-bottom:5px}.page-head h1{font-size:31px;line-height:1.22;margin:0;letter-spacing:-1.3px}.page-sub{color:var(--muted);font-size:13px;margin-top:7px}.page-actions{display:flex;align-items:center;gap:8px}.btn{padding:9px 13px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:13px;color:var(--ink);font-weight:650;white-space:nowrap}.btn:hover{background:#f4f4fa}.btn-primary{background:var(--primary);border-color:var(--primary);color:white}.btn-primary:hover{background:#4436ba}.btn svg,.participants svg,.panel-title svg{width:17px;height:17px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-right:4px}
+.layout{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(330px,1fr);gap:18px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 2px 6px #17244e04;min-width:0}.panel-head{min-height:61px;padding:0 20px;border-bottom:1px solid #eef0f5;display:flex;align-items:center;justify-content:space-between;gap:12px}.panel-title{font-size:16px;font-weight:760;letter-spacing:-.35px;display:flex;gap:5px;align-items:center;white-space:nowrap}.panel-title svg{color:var(--primary);width:18px;height:18px}.panel-note{color:var(--muted);font-size:12px}.map-toolbar{display:flex;gap:5px;align-items:center}.tool{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);background:#fff;border-radius:6px;color:var(--muted);font-size:18px;line-height:1}.tool:hover{background:var(--primary-soft);color:var(--primary);border-color:#d8d2fa}.tool svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.zoom-label{min-width:42px;text-align:center;color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}.map-instruction{font-size:12px;color:var(--muted);padding:12px 20px 0;display:flex;align-items:center;gap:6px}.map-instruction b{font-weight:650;color:var(--primary)}
+.graph-wrap{position:relative;min-height:465px;overflow:hidden;margin:0 14px 0;border-radius:11px;background-image:radial-gradient(#dcdfe9 0.8px,transparent .8px);background-size:18px 18px;background-position:50% 50%;background-color:#fcfcfe;touch-action:none}.graph-wrap svg{display:block;width:100%;height:100%;min-height:465px;max-height:552px;user-select:none}.links{fill:none;stroke:#c8cedc;stroke-width:2.2;stroke-linecap:round}.link.active{stroke:var(--primary);stroke-width:2.8}.node rect{fill:#fff;stroke:#dce1eb;stroke-width:1.4;rx:12}.node text{font-family:inherit;fill:var(--ink);pointer-events:none}.node{cursor:pointer}.node:hover rect{stroke:#8e83e8;stroke-width:2}.node.selected rect{fill:#f1efff;stroke:var(--primary);stroke-width:2.4}.node.selected .node-title{fill:#483ac1}.node .node-title{font-size:15.5px;font-weight:750;letter-spacing:-.3px}.node .node-meta{font-size:12px;fill:#737c8e;font-weight:550}.node .node-meta.critical{fill:var(--red)}.branch rect{fill:#f9fafc;stroke:#dce1eb;stroke-width:1.5;rx:9}.branch text{fill:#4a5368;font-size:14px;font-weight:700;letter-spacing:-.3px}.branch circle{fill:#9aa3b7}.root circle{fill:var(--primary);stroke:#fff;stroke-width:7;filter:drop-shadow(0 2px 6px #5345d224)}.root text{fill:white;font-weight:800;font-size:21px;letter-spacing:-.5px}.root .root-small{font-size:11px;font-weight:500;fill:#e7e4ff}.map-footer{border-top:1px solid #eef0f5;display:flex;align-items:center;justify-content:space-between;padding:15px 20px;gap:10px;flex-wrap:wrap}.legend{display:flex;align-items:center;gap:16px;font-size:11px;color:var(--muted)}.legend span{display:flex;gap:5px;align-items:center}.legend i{width:9px;height:9px;display:inline-block;border-radius:50%;background:#abb3c3}.legend .current{background:var(--primary)}.legend .attention{background:var(--red)}.selection-label{color:var(--muted);font-size:12px}.selection-label strong{color:var(--primary)}
+.side{display:grid;gap:13px}.stats-panel{padding:17px 19px 18px}.side-kicker{font-size:12px;font-weight:700;color:var(--primary);display:flex;align-items:center;gap:6px;margin:0 0 7px}.side h2{font-size:23px;line-height:1.25;letter-spacing:-.75px;margin:0;font-weight:820}.topic-path{font-size:12px;color:var(--muted);margin:4px 0 16px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{padding:12px 13px;border-radius:9px;min-width:0;border:1px solid transparent}.metric.good{background:var(--green-soft);color:var(--green)}.metric.bad{background:var(--red-soft);color:var(--red)}.metric-label{font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px}.mark{width:15px;height:15px;border-radius:50%;display:grid;place-items:center;color:white;font-size:10px;background:currentColor;position:relative}.mark span{color:white;position:absolute;line-height:1}.good .mark{background:var(--green)}.bad .mark{background:var(--red)}.metric-value{display:flex;align-items:baseline;gap:3px;margin-top:3px;font-size:31px;line-height:1.22;letter-spacing:-1px;font-weight:790;font-variant-numeric:tabular-nums}.metric-value small{font-size:14px;font-weight:700;letter-spacing:0}.metric-count{font-size:12px;opacity:.85;margin-top:3px}.stacked{display:flex;border-radius:6px;overflow:hidden;gap:2px;height:10px;background:#eef0f4;margin-top:15px}.stacked div{transition:width .25s ease}.stack-yes{background:#54ad8b}.stack-no{background:#cf6b86}.stack-other{background:#d9dde6}.response-line{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:8px;gap:8px}.unanswered{font-weight:700;color:#657085}
+.rank-panel,.comment-panel{padding:15px 19px 14px}.panel-small-title{font-size:15px;font-weight:760;margin:0 0 3px;letter-spacing:-.35px;display:flex;align-items:center;gap:6px}.panel-small-title svg{width:16px;height:16px;fill:none;stroke:var(--primary);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.small-sub{font-size:11px;color:var(--muted);margin:0 0 10px}.rank-list{display:grid;gap:3px}.rank-row{display:grid;grid-template-columns:22px minmax(0,1fr) 62px;align-items:center;gap:9px;padding:7px 5px;background:transparent;border:0;border-bottom:1px solid #f0f1f5;color:var(--ink);text-align:left;min-height:40px;border-radius:6px}.rank-row:last-child{border-bottom:0}.rank-row:hover{background:#f8f7fe}.rank-row.active{background:var(--primary-soft);border-bottom-color:transparent}.rank-n{font-size:12px;font-weight:700;color:#828b9b;text-align:center}.rank-row.active .rank-n{color:var(--primary)}.rank-name{font-weight:650;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rank-rate{font-size:14px;color:var(--red);font-weight:760;text-align:right;font-variant-numeric:tabular-nums}.rank-rate.low{color:#647085}.comment-list{display:grid;gap:8px;max-height:145px;overflow:auto}.comment{border-radius:8px;background:#f7f8fb;border:1px solid #eef0f5;padding:9px 11px;color:#364155;font-size:12.5px;line-height:1.5;display:flex;align-items:flex-start;gap:8px}.comment-icon{width:19px;min-width:19px;height:19px;border-radius:50%;background:#e9ebf2;display:grid;place-items:center;color:#7f89a0;font-size:10px}.empty-note{color:var(--muted);font-size:12px;padding:10px 0}.footer-note{font-size:11px;color:#838c9c;margin-top:13px;text-align:right}
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:#17203355;z-index:20}.modal.open{display:flex}.modal-card{width:min(380px,100%);padding:25px;background:white;border-radius:16px;box-shadow:0 12px 50px #17203322}.modal-card h3{margin:0;font-size:20px}.modal-card p{color:var(--muted);font-size:13px}.modal-card .qr{height:120px;width:120px;margin:16px auto;display:grid;place-items:center;color:#757d91;background:repeating-linear-gradient(45deg,#f2f3f8 0px,#f2f3f8 8px,#e8eaf2 8px,#e8eaf2 16px);border:1px solid var(--line);border-radius:6px;font-size:11px;text-align:center;font-weight:700}.modal-bottom{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+@media(max-width:1100px){.topbar{padding:0 20px}.shell{padding:22px 20px}.layout{grid-template-columns:minmax(0,1fr) 335px;gap:12px}.panel-head{padding:0 14px}.graph-wrap{margin:0 9px;min-height:380px}.graph-wrap svg{min-height:380px}.legend{gap:10px}.stats-panel,.rank-panel,.comment-panel{padding-left:14px;padding-right:14px}}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.topbar{padding:0 15px}.top-right{gap:8px}.course,.bar-divider{display:none}.participants{font-size:12px}.page-head{align-items:flex-start;flex-direction:column}.page-head h1{font-size:26px}.shell{padding:18px 12px}.graph-wrap{min-height:320px}.graph-wrap svg{min-height:320px}.side{grid-template-columns:1fr 1fr}.comment-panel{grid-column:1/-1}.map-footer{padding:13px}.panel-head{min-height:55px}}@media(max-width:600px){.side{grid-template-columns:1fr}.comment-panel{grid-column:auto}.graph-wrap{overflow:auto;min-height:345px}.graph-wrap svg{min-width:610px;min-height:345px}.page-actions .btn{font-size:12px;padding:8px 10px}.demo{display:none}.panel-title{font-size:14px}.map-footer .legend{font-size:10px;gap:8px}.selection-label{font-size:10px}.brand{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+/* Responsive viewport layout: desktop uses the available workspace; small
+   screens retain a readable scrollable graph and stack the statistics. */
+html{min-width:0}
+body{min-width:0}
+.shell,.layout,.side{min-width:0}
+.page-actions{flex-wrap:wrap}
+.legend{flex-wrap:wrap}
+@media(min-width:851px){
+  body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+  .topbar{flex:none;padding:0 clamp(20px,2vw,40px)}
+  .shell{width:100%;max-width:none;margin:0;flex:1;display:flex;flex-direction:column;padding:clamp(16px,1.5vw,30px) clamp(16px,2vw,40px) 15px}
+  .page-head{flex:none;margin-bottom:clamp(12px,1.2vw,22px)}
+  .layout{flex:1;min-height:0;align-items:stretch;grid-template-columns:minmax(0,2.05fr) minmax(320px,1fr);gap:clamp(12px,1.15vw,22px)}
+  .layout>section.panel{display:flex;flex-direction:column;min-height:0}
+  .graph-wrap{flex:1;min-height:clamp(350px,45vh,740px);margin:10px 14px 0}
+  .graph-wrap svg{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none}
+  .side{display:flex;flex-direction:column;gap:clamp(10px,.9vw,16px)}
+  .comment-panel{flex:1}
+  .comment-list{max-height:none}
+  .footer-note{flex:none}
+}
+@media(min-width:851px) and (max-height:980px){
+  .topbar{height:58px}
+  .shell{padding-top:14px}
+  .page-head{margin-bottom:12px}
+  .page-head h1{font-size:28px}
+  .panel-head{min-height:52px}
+  .map-footer{padding:11px 16px}
+  .stats-panel,.rank-panel,.comment-panel{padding-top:12px;padding-bottom:12px}
+  .topic-path{margin-bottom:10px}
+  .metric{padding:9px 12px}
+  .metric-value{font-size:28px}
+  .rank-row{min-height:35px}
+  .footer-note{margin-top:8px}
+}
+@media(max-width:850px){
+  .shell{width:100%;max-width:none}
+  .layout{align-items:start}
+  .graph-wrap{margin-top:10px}
+  .graph-wrap svg{height:auto;max-height:none}
+}
+@media(max-width:600px){
+  .topbar{height:auto;min-height:60px;padding:10px 12px;gap:8px;flex-wrap:wrap}
+  .top-left{min-width:0;flex-wrap:wrap;gap:6px}
+  .top-right{margin-left:auto;gap:6px}
+  .avatar{width:28px;height:28px}
+  .participants svg{width:15px;height:15px;margin-right:1px}
+  .live{padding:4px 8px;font-size:11px}
+  .panel-head{min-height:52px;padding:10px 12px;flex-wrap:wrap;gap:8px}
+  .map-toolbar{gap:4px}
+  .graph-wrap{height:410px;min-height:410px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y}
+  .graph-wrap svg{width:610px;min-width:610px;height:409px;min-height:409px;max-height:none}
+  .legend{gap:8px}
+  .footer-note{text-align:left}
+}
+@media(max-width:360px){
+  .topbar .participants svg{display:none}
+  .brand{font-size:19px}
+  .brand-mark{width:25px;height:25px}
+}
+
+/* V1.14 dashboard additions */
+[hidden]{display:none!important}
+.week-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 13px}.week-bar label{font-size:12px;font-weight:750;color:var(--muted)}.week-select{min-height:38px;max-width:100%;padding:7px 30px 7px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:13px;font-weight:650}.week-select:focus-visible{outline:3px solid #9589f2;outline-offset:2px}.week-info{font-size:12px;color:var(--muted)}.source-label{font-size:11px;color:var(--primary);font-weight:700;background:var(--primary-soft);padding:4px 8px;border-radius:6px}
+.teacher-error{padding:10px 14px;margin:0 0 12px;border:1px solid #f2d3dc;border-radius:8px;background:var(--red-soft);color:var(--red);font-size:13px}.graph-wrap{flex:0 0 auto!important;position:relative;height:auto!important;min-height:380px!important;overflow:auto!important;touch-action:pan-x pan-y!important}.graph-wrap svg{width:auto;min-width:0;height:auto;min-height:0;max-height:none;position:static}.map-instruction{padding-bottom:5px}.map-empty{min-height:330px;display:grid;place-items:center;text-align:center;padding:24px;color:var(--muted)}.detail-panel{border-top:1px solid var(--line);padding:14px 20px;min-width:0}.detail-panel h3{font-size:15px;letter-spacing:-.35px;margin:0 0 5px}.detail-sub{font-size:12px;color:var(--muted);margin:0 0 8px}.detail-body{font-size:13px;line-height:1.6;white-space:normal;overflow-wrap:anywhere;max-height:320px;overflow:auto}.detail-content{white-space:pre-wrap;margin:7px 0}.lesson-stage{font-size:11px;color:var(--muted);margin-left:auto}
+.attend-panel,.result-panel,.week-preview{padding:15px 19px 14px}.attend-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.attend-metric{border-radius:8px;background:#f7f8fb;padding:8px;text-align:center;color:var(--muted);font-size:11px}.attend-metric b{display:block;font-size:19px;font-variant-numeric:tabular-nums;color:var(--ink)}.roster{margin-top:8px;border-top:1px solid var(--line);padding-top:10px}.roster summary{cursor:pointer;font-size:12px;color:var(--primary);font-weight:700}.roster-list{display:grid;max-height:230px;overflow:auto;margin-top:8px}.roster-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;border-bottom:1px solid #eef0f5;padding:7px 0;font-size:12px}.roster-row strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.roster-state{color:var(--muted)}.roster-state.connected{color:var(--green)}.roster-state.removed{color:var(--red)}.roster-kick{font-size:11px;padding:4px 7px;color:var(--red);border-radius:6px}
+.result-panel{border-color:#d6d1fd}.result-panel h2{margin-bottom:10px}.result-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.result-cell{padding:10px 8px;background:#f7f8fb;border-radius:8px;text-align:center;color:var(--muted);font-size:11px}.result-cell b{font-size:19px;line-height:1.3;display:block;color:var(--ink);font-variant-numeric:tabular-nums}.result-cell.good b{color:var(--green)}.result-cell.bad b{color:var(--red)}.result-title{margin:14px 0 4px;font-size:13px;font-weight:750;color:var(--ink)}.result-rank-row{font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #eef0f5}.result-rank-row strong{color:var(--red);white-space:nowrap}
+.comment{min-width:0;overflow-wrap:anywhere}.comment span:last-child{min-width:0}#rankList{max-height:235px;overflow:auto}.map-footer{margin-top:auto}#weekPreview h2{font-size:19px;line-height:1.3}#finishLesson,#resetDemo{min-height:38px}#finishLesson{color:#fff}
+@media(max-width:850px){.week-bar{gap:6px}.week-select{font-size:12px}.graph-wrap{min-height:300px!important}.detail-panel{padding:13px}.result-panel,.attend-panel,.week-preview{padding:13px;grid-column:1/-1}.side{align-items:start}.graph-wrap svg{min-width:0}}
+@media(max-width:600px){.graph-wrap{min-height:290px!important;margin:8px 9px 0!important}.map-instruction{padding:10px 12px 2px}.detail-body{max-height:260px}.week-info{font-size:11px}.result-panel,.attend-panel,.week-preview{grid-column:auto}.side{align-items:stretch}.source-label{font-size:10px}.btn{white-space:normal}.result-cell{padding:8px 5px}.result-cell b{font-size:17px}}
+</style>
+<link rel="stylesheet" href="./xray-map.css">
+</head>
+<body>
+<header class="topbar">
+ <div class="top-left"><a class="brand" href="index.html" target="_top" aria-label="X-Ray 홈"><span class="brand-mark" aria-hidden="true"></span>X-Ray</a><span class="bar-divider"></span><span class="course" id="courseTitle">건축법규</span><span class="live"><span class="dot"></span><span id="lectureStatus">강의 시작 전</span></span></div>
+ <div class="top-right"><span class="participants"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 11a4 4 0 0 1 8-4v2"/><circle cx="9" cy="7" r="4"/></svg>접속 중 <b id="connectedCount">—</b></span><span class="demo">시연 계정</span><div class="avatar" aria-label="교수자 teacher1">교</div></div>
+</header>
+<main class="shell">
+ <div class="page-head"><div><div class="eyebrow">교수자 강의실 · teacher1 (시연)</div><h1 id="lectureTitle">주차장법</h1><div class="page-sub">강의 개념과 수강생의 이해 여부를 확인하세요.</div></div>
+  <div class="page-actions"><button type="button" class="btn" id="joinInfo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h4v4h-7zM21 14v0"/></svg>참여 안내</button><a class="btn" id="studentLink" href="student.html?room=stage" target="_blank" rel="noopener">수강생 화면 보기 ↗</a><button class="btn btn-primary" type="button" id="finishLesson" disabled>강의 종료</button><button class="btn" type="button" id="resetDemo">시연 초기화</button></div>
+ </div>
+ <div class="week-bar"><label for="weekSelect">강의 주차</label><select id="weekSelect" class="week-select" aria-label="강의 주차 선택"></select><span id="sourceLabel" class="source-label">PDF 분석 자료</span><span id="weekInfo" class="week-info"></span></div>
+ <p class="teacher-error" id="teacherError" role="alert" hidden></p>
+ <div class="layout">
+  <section class="panel" aria-label="강의 개념 지도">
+   <header class="panel-head"><div class="panel-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="m10.4 7.6-3.8 7.8m7-7.8 3.8 7.8"/></svg>강의 개념 지도</div><div class="map-toolbar"><button type="button" class="tool" aria-label="축소" id="zoomOut">−</button><span class="zoom-label" id="zoomValue">100%</span><button type="button" class="tool" aria-label="확대" id="zoomIn">+</button><button type="button" class="tool" aria-label="전체 지도" id="resetView"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></svg></button></div></header>
+   <div class="map-instruction" id="mapInstruction"><span><b>단원</b>을 선택해 강의를 진행하세요. 지도를 드래그해 이동할 수 있어요.</span></div>
+   <div class="graph-wrap" id="graphWrap"></div>
+   <footer class="map-footer"><div class="legend"><span><i class="current"></i>현재 강의 주제</span><span><i class="attention"></i>추가 설명 필요</span><span><i></i>관련 개념</span></div><div class="selection-label">선택 중 <strong id="selectionLabel">—</strong></div></footer>
+   <section class="detail-panel" id="detailPanel" aria-label="선택한 개념 상세"><h3 id="detailTitle">개념 상세</h3><p class="detail-sub" id="detailSub"></p><div class="detail-body" id="detailBody"><p id="detailContent" class="detail-content">단원을 선택하면 내용과 세부 항목을 확인할 수 있습니다.</p><div id="detailList"></div></div></section>
+  </section>
+  <aside class="side" aria-label="강의 통계와 의견">
+   <section class="panel result-panel" id="resultPanel" aria-label="강의 종료 결과" hidden>
+    <div class="side-kicker"><span class="dot"></span>강의 완료</div><h2>강의 결과 요약</h2><p class="small-sub">시연 응답의 최종 집계입니다.</p>
+    <div class="result-grid"><div class="result-cell"><b id="resultTotal">—</b>통계 대상</div><div class="result-cell"><b id="resultTopics">—</b>선택 주제</div><div class="result-cell"><b id="resultComments">—</b>의견</div><div class="result-cell good"><b id="resultYes">—</b>평균 이해</div><div class="result-cell bad"><b id="resultNo">—</b>평균 이해 안 됨</div><div class="result-cell"><b id="resultUnanswered">—</b>평균 미응답</div></div>
+    <h3 class="result-title">추가 설명 추천 주제</h3><div id="resultTop"></div>
+   </section>
+   <section class="panel week-preview" id="weekPreview" hidden><h2 id="weekPreviewTitle">지난 강의 자료</h2><p class="page-sub" id="weekPreviewText">읽기 전용으로 자료를 확인할 수 있습니다.</p><button type="button" class="btn" id="returnWeek">3주차 강의실로 돌아가기</button></section>
+   <section class="panel stats-panel" id="statsPanel" aria-live="polite">
+    <div class="side-kicker"><span class="dot"></span>현재 강의 주제<span class="lesson-stage" id="lessonStage"></span></div><h2 id="currentTitle">주제를 선택하세요</h2><div class="topic-path" id="currentPath">단원 선택 후 소주제를 눌러 주세요.</div>
+    <div class="metrics"><div class="metric good"><div class="metric-label"><span class="mark"><span>✓</span></span> 이해</div><div class="metric-value"><span id="yesPercent">—</span><small id="yesSuffix">%</small></div><div id="yesCount" class="metric-count">—</div></div><div class="metric bad"><div class="metric-label"><span class="mark"><span>×</span></span> 이해 안 됨</div><div class="metric-value"><span id="noPercent">—</span><small id="noSuffix">%</small></div><div id="noCount" class="metric-count">—</div></div></div>
+    <div class="stacked" role="img" id="responseBar" aria-label="강의 주제 미선택"><div class="stack-yes" id="barYes" style="width:0%"></div><div class="stack-no" id="barNo" style="width:0%"></div><div class="stack-other" id="barOther" style="width:0%"></div></div>
+    <div class="response-line"><span id="responseCount">응답 —</span><span id="unanswered" class="unanswered">미응답 —</span></div>
+   </section>
+   <section class="panel rank-panel" id="rankPanel"><h3 class="panel-small-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-6h3v6M10.5 20V9h3v11M17 20V4h3v16"/></svg>추가 설명이 필요한 주제</h3><p class="small-sub">이해 안 됨 비율 순 · 전체 통계 대상 기준</p><div class="rank-list" id="rankList"></div></section>
+   <section class="panel comment-panel" id="commentPanel"><h3 class="panel-small-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H8l-5 3v-6.5a8.7 8.7 0 0 1-1-4A8.5 8.5 0 0 1 21 11.5z" transform="translate(1 -1)"/></svg>학생 의견 <span id="commentCount" style="font-size:12px;color:#8b92a1;font-weight:600"></span></h3><p class="small-sub" id="commentSubject">익명 의견</p><div id="commentList" class="comment-list"></div></section>
+   <section class="panel attend-panel" id="attendPanel"><h3 class="panel-small-title">참여 학생 현황</h3><p class="small-sub">가상 시연 명단 · 이름과 익명 의견을 연결하지 않습니다.</p>
+    <div class="attend-metrics"><div class="attend-metric"><b id="attendConnected">—</b>접속 중</div><div class="attend-metric"><b id="attendAway">—</b>일시 이탈</div><div class="attend-metric"><b id="attendTotal">—</b>통계 대상</div></div><details class="roster"><summary id="rosterSummary">시연 명단 보기</summary><div class="roster-list" id="rosterList"></div></details>
+   </section>
+  </aside>
+ </div><div class="footer-note">강의 내용: PDF 분석 자료(3주차) · 참여 계정·응답·QR: 오프라인 시연용 · 같은 브라우저의 동일 출처 창에서 동기화됩니다.</div>
+</main>
+<div class="modal" id="joinModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><h3 id="modalTitle">강의실 참여 안내</h3><p>동일한 브라우저에서 수강생 화면을 새 탭으로 열고 시연 계정을 선택하세요. 실제 휴대폰 접속이나 QR 스캔은 지원하지 않습니다.</p><div class="qr" aria-label="비활성 QR 시연 영역">QR<br>시연 영역</div><p class="small-sub" id="roomInfo"></p><div class="modal-bottom"><button type="button" class="btn" id="closeModal">닫기</button></div></div></div>
+<script src="./xray-demo.js"></script>
+<script src="./xray-map.js"></script>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const graphWrap=$('graphWrap');
+const format=n=>n===null||n===undefined?'—':String(Math.round(n*10)/10);
+const percent=n=>n===null||n===undefined?'—':format(n)+'%';
+const count=(n,unit='명')=>n===null||n===undefined?'—':format(n)+unit;
+const write=(id,value)=>{$(id).textContent=value};
+const show=(id,visible)=>{$(id).hidden=!visible};
+const make=(tag,cls,value)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(value!==undefined)el.textContent=value;return el};
+const roomId=new URLSearchParams(location.search).get('room')||'stage';
+$('studentLink').href='student.html?'+new URLSearchParams({room:roomId}).toString();
+write('roomInfo','시연 강의실: '+roomId);
+let room,stop,state,viewedWeek=3,graph,selectedId=null,expandedId=null,zoom=1,busy=false;
+const statusText={connected:'접속 중',away:'일시 이탈',removed:'퇴장',ended:'종료'};
+const weekStatus={completed:'완료',active:'진행 중',scheduled:'예정'};
+function showError(err){
+ const code=err?.message||String(err),msg={lecture_ended:'이미 종료된 강의입니다.',invalid_frame:'해당 주제를 선택할 수 없습니다.',removed:'이미 퇴장한 시연 계정입니다.',unknown_student:'등록되지 않은 시연 계정입니다.',topic_changed:'주제가 변경되었습니다. 현재 강의 상태를 다시 확인하세요.'}[code];
+ write('teacherError',msg||'시연 상태를 갱신하지 못했습니다. 같은 브라우저의 저장소 및 연결 상태를 확인해 주세요. ('+code+')');show('teacherError',true);
+}
+function clearError(){show('teacherError',false);write('teacherError','')}
+const node=id=>graph&&id?XRayMap.node(graph,id):null;
+function branchOf(id){const n=node(id);if(n?.kind==='section')return n.id;const p=node(XRayMap.parent(graph,id));return p?.kind==='section'?p.id:null}
+function selectView(id){selectedId=id;expandedId=id?branchOf(id):null}
+function path(g,id){return g&&id?XRayMap.path(g,id).map(n=>typeof n==='string'?(XRayMap.node(g,n)?.label||n):n.label).join(' / '):''}
+function syncWeekOptions(){
+ const weeks=room.weeks,signature=weeks.map(w=>w.number+':'+w.status+':'+w.title).join('|');
+ const select=$('weekSelect');
+ if(select.dataset.signature!==signature){select.replaceChildren(...weeks.map(w=>{const el=make('option',null,w.number+'주차 · '+w.title+' ('+(weekStatus[w.status]||w.status)+')');el.value=String(w.number);return el}));select.dataset.signature=signature}
+ select.value=String(viewedWeek);
+}
+function renderWeek(){
+ const week=room.weeks.find(w=>w.number===viewedWeek);
+ write('courseTitle',room.title);write('lectureTitle',week?.title||room.title);
+ write('sourceLabel',week?.source==='analysis'?'PDF 분석 자료':week?.source==='example'?'예시 자료 · 읽기 전용':'예정된 강의');
+ write('weekInfo',week?.number===3?(state.status==='ended'?'강의 종료 · 결과 확인':'설명할 소주제를 선택하세요.'):week?.status==='scheduled'?'아직 강의 자료가 없습니다.':'지난 강의 자료를 확인 중입니다.');
+ write('lectureStatus',state.status==='ended'?'강의 종료':state.topic?'강의 진행 중':'강의 시작 전');
+ show('weekPreview',viewedWeek!==3);write('weekPreviewTitle',week?.status==='scheduled'?'예정된 강의':'지난 강의 자료');
+ write('weekPreviewText',week?.status==='scheduled'?'자료가 등록되지 않았습니다. 3주차 시연에는 영향을 주지 않습니다.':'예시 자료는 읽기 전용으로 열람할 수 있습니다.');
+ write('connectedCount',count(state.attendance?.connected));syncWeekOptions();
+}
+function renderMap(){
+ if(!graph){graphWrap.replaceChildren(make('div','map-empty','아직 강의 자료가 없습니다.'));show('detailPanel',false);write('selectionLabel','—');return}
+ if(selectedId&&!node(selectedId)){selectedId=null;expandedId=null}
+ XRayMap.render(graphWrap,{graph,mode:'teacher',activeId:viewedWeek===3?state.topic:null,selectedId,expandedId,stats:viewedWeek===3?state.stats||[]:[],topics:viewedWeek===3&&state.status!=='ended'?room.topics:[],onPick:pickNode});
+ XRayMap.setZoom(graphWrap,zoom);show('detailPanel',true);
+ const selected=node(selectedId);write('selectionLabel',selected?.label||'—');write('detailTitle',selected?.label||'개념 상세');
+ const pages=selected?.sourcePages?.length?selected.sourcePages.join(', '):selected?.page;
+ write('detailSub',selected?[path(graph,selected.id),pages?'자료 '+pages+'쪽':'',selected.mapPage?'지도 '+selected.mapPage+'쪽':''].filter(Boolean).join(' · '):'');
+ write('detailContent',selected?.content||(!selected?'단원을 선택하면 내용과 세부 항목을 확인할 수 있습니다.':'상세 내용이 없습니다.'));
+ $('detailList').replaceChildren();if(selected)XRayMap.details($('detailList'),selected);
+ const instruction=$('mapInstruction');instruction.replaceChildren();
+ const span=make('span');
+ if(viewedWeek===3&&state.status!=='ended'){span.append(make('b',null,'단원'),document.createTextNode('을 선택하고 소주제를 눌러 강의를 진행하세요. · 드래그로 지도 이동'))}
+ else{span.append(make('b',null,'읽기 전용'),document.createTextNode(' · 개념 선택 시 자료 열람 · 드래그로 지도 이동'))}
+ instruction.append(span);
+}
+function renderStats(){
+ const g=room.graph(3),active=state.topic?XRayMap.node(g,state.topic):null;
+ const s=(state.stats||[]).find(row=>row.topic===state.topic),has=Boolean(s);
+ write('currentTitle',active?.label||'주제를 선택하세요');write('currentPath',active?path(g,active.id):'단원 선택 후 소주제를 눌러 주세요.');
+ write('lessonStage',state.index===null||state.index===undefined?'':(state.index+1)+' / 3단계');
+ for(const [p,key] of [['yes','Yes'],['no','No']]){write(p+'Percent',format(s?.[p+'Percent']));show(p+'Suffix',has);write(p+'Count',count(s?.[p]));$('bar'+key).style.width=Math.max(0,s?.[p+'Percent']||0)+'%'}
+ $('barOther').style.width=Math.max(0,s?.unansweredPercent||0)+'%';
+ $('responseBar').setAttribute('aria-label',has?'이해 '+percent(s.yesPercent)+', 이해 안 됨 '+percent(s.noPercent)+', 미응답 '+percent(s.unansweredPercent):'강의 주제 미선택');
+ write('responseCount',has?'응답 '+(s.yes+s.no)+' / '+state.attendance.total+'명':'응답 —');write('unanswered','미응답 '+count(s?.unanswered));
+ renderRank();renderComments(s,active);
+}
+function renderRank(){
+ const rows=state.ranking||[],list=$('rankList');list.replaceChildren();
+ if(!rows.length){list.append(make('p','empty-note','응답 집계 후 순위가 표시됩니다.'));return}
+ for(const [i,id] of rows.entries()){
+   const item=(state.stats||[]).find(s=>s.topic===id),title=XRayMap.node(room.graph(3),id)?.label||id,button=make('button','rank-row'+(id===state.topic?' active':''));
+   button.type='button';button.dataset.topic=id;button.setAttribute('aria-label',title+', 이해 안 됨 '+percent(item?.noPercent));
+   button.append(make('span','rank-n',String(i+1)),make('span','rank-name',title),make('span','rank-rate'+((item?.noPercent||0)<40?' low':''),percent(item?.noPercent)));
+   button.disabled=busy;button.addEventListener('click',()=>pickNode(id));list.append(button);
+ }
+}
+function renderComments(s,active){
+ const comments=s?.comments||[],list=$('commentList');list.replaceChildren();
+ write('commentCount',comments.length+'건');write('commentSubject',active?active.label+'에 남겨진 익명 의견':'익명 의견');
+ if(!comments.length){list.append(make('p','empty-note','등록된 의견이 없습니다.'));return}
+ for(const comment of comments){const row=make('div','comment'),icon=make('span','comment-icon','익');icon.setAttribute('aria-hidden','true');row.append(icon,make('span',null,comment));list.append(row)}
+}
+function renderAttendance(){
+ const a=state.attendance||{};
+ write('attendConnected',count(a.connected));write('attendAway',count(a.away));write('attendTotal',count(a.total));write('rosterSummary','시연 명단 보기 · 퇴장 '+count(a.removed));
+ const list=$('rosterList');list.replaceChildren();
+ for(const member of state.roster||[]){
+  const row=make('div','roster-row');row.append(make('strong',null,member.name),make('span','roster-state '+member.status,statusText[member.status]||member.status));
+  const btn=make('button','btn roster-kick','퇴장');btn.type='button';btn.dataset.member=member.id;btn.setAttribute('aria-label',member.name+' 강제 퇴장');btn.disabled=busy||state.status==='ended'||member.status==='removed';btn.addEventListener('click',()=>{if(confirm(member.name+' 시연 계정을 강제 퇴장할까요?'))run(()=>room.kick(member.id))});
+  row.append(btn);list.append(row)
+ }
+}
+function renderResult(){
+ const r=state.result;show('resultPanel',Boolean(r)&&viewedWeek===3);if(!r)return;
+ write('resultTotal',count(r.total));write('resultTopics',count(r.topicCount,'개'));write('resultComments',count(r.commentCount,'건'));write('resultYes',percent(r.yesPercent));write('resultNo',percent(r.noPercent));write('resultUnanswered',percent(r.unansweredPercent));
+ const top=$('resultTop');top.replaceChildren();
+ if(!r.top3?.length){top.append(make('p','empty-note','집계된 주제가 없습니다.'));return}
+ for(const [i,item] of r.top3.entries()){const row=make('div','result-rank-row');row.append(make('span',null,(i+1)+'. '+(XRayMap.node(room.graph(3),item.topic)?.label||item.topic)),make('strong',null,percent(item.noPercent)));top.append(row)}
+}
+function controls(){$('finishLesson').disabled=busy||viewedWeek!==3||state.status==='ended';$('resetDemo').disabled=busy;$('weekSelect').disabled=busy}
+function render(){
+ const active=viewedWeek===3;
+ renderWeek();renderMap();show('statsPanel',active);show('rankPanel',active);show('commentPanel',active);show('attendPanel',active);
+ if(active){renderStats();renderAttendance()}
+ renderResult();controls()
+}
+function receive(value){
+ const old=state;state=value;
+ if(viewedWeek===3&&(!old||old.topic!==value.topic)&&value.topic){graph=room.graph(3);selectView(value.topic)}
+ if(viewedWeek===3&&!value.topic&&old?.topic&&value.status!=='ended')selectView(null);
+ render()
+}
+async function run(operation){
+ if(busy)return;
+ busy=true;clearError();controls();
+ try{await operation()}catch(err){showError(err);try{receive(room.snapshot())}catch(e){showError(e)}}finally{busy=false;try{render()}catch(err){showError(err)}}
+}
+function pickNode(id){
+ const n=node(id);if(!n||busy)return;
+ if(n.kind==='title'){selectedId=id;expandedId=null}
+ else if(n.kind==='section'){selectedId=id;expandedId=expandedId===id?null:id}
+ else{selectedId=id;expandedId=branchOf(id)}
+ renderMap();
+ if(viewedWeek===3&&state.status!=='ended'&&room.topics.includes(id))run(()=>room.select(id,2));
+}
+function setWeek(value){
+  viewedWeek=Number(value);graph=room.graph(viewedWeek);selectedId=null;expandedId=null;zoom=1;XRayMap.resetPan(graphWrap);
+ if(viewedWeek===3&&state.topic)selectView(state.topic);
+ write('zoomValue','100%');render()
+}
+function zoomTo(value){zoom=Math.min(1.6,Math.max(.7,value));write('zoomValue',Math.round(zoom*100)+'%');if(graph)XRayMap.setZoom(graphWrap,zoom)}
+$('zoomIn').addEventListener('click',()=>zoomTo(zoom+.1));$('zoomOut').addEventListener('click',()=>zoomTo(zoom-.1));
+ $('resetView').addEventListener('click',()=>{XRayMap.resetPan(graphWrap);zoomTo(1);selectedId=null;expandedId=null;renderMap()});
+$('joinInfo').addEventListener('click',()=>{$('joinModal').classList.add('open');$('closeModal').focus()});
+const closeModal=()=>{$('joinModal').classList.remove('open');$('joinInfo').focus()};
+$('closeModal').addEventListener('click',closeModal);$('joinModal').addEventListener('click',e=>{if(e.target===$('joinModal'))closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('joinModal').classList.contains('open'))closeModal()});
+try{
+ room=XRayDemo.connect({name:'teacher1',roomId});graph=room.graph(3);
+ $('weekSelect').addEventListener('change',e=>setWeek(e.target.value));$('returnWeek').addEventListener('click',()=>setWeek(3));
+ $('finishLesson').addEventListener('click',()=>run(()=>room.finish()));
+ $('resetDemo').addEventListener('click',()=>{if(confirm('현재 시연의 모든 응답과 참여 상태를 초기화할까요?'))run(async()=>{await room.reset();setWeek(3);selectedId=null;expandedId=null;renderMap()})});
+ stop=room.subscribe(receive);
+ window.addEventListener('pagehide',()=>{stop?.();stop=null;room?.close();room=null});
+ window.addEventListener('pageshow',event=>{if(event.persisted&&!room){try{room=XRayDemo.connect({name:'teacher1',roomId});graph=room.graph(viewedWeek);stop=room.subscribe(receive)}catch(err){showError(err)}}});
+}catch(err){showError(err);if(room)room.close()}
+})();
+</script>
+</body>
+</html>
+

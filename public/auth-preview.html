@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>X-Ray | 로그인 및 회원가입</title>
+  <style>
+    :root{--indigo:#5143cc;--ink:#1c2337;--muted:#6b7280;--line:#dfe2eb;--bg:#f4f5f9;--white:#fff}
+    *{box-sizing:border-box}html{min-width:320px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif}
+    button,input,select{font:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}button,a{touch-action:manipulation}a{color:var(--indigo);text-decoration:none}a:hover{text-decoration:underline}
+    .xr-header{height:53px;background:var(--white);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 38px}.xr-brand{font-size:17px;font-weight:800;color:var(--indigo);display:inline-flex;gap:7px;align-items:center}.xr-logo{height:23px;width:23px;border-radius:6px;background:var(--indigo);color:white;display:grid;place-items:center;font:800 18px/1 Arial}.xr-mode{color:var(--muted);font-size:12px}
+    .xr-main{min-height:calc(100dvh - 53px);padding:32px 20px;display:flex;align-items:center;justify-content:center}.xr-card{width:min(100%,480px);background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 30px}.xr-card.wide{width:min(100%,520px)}
+    h1{font-size:25px;line-height:1.28;letter-spacing:-.035em;margin:0 0 22px;font-weight:780}h2{font-size:18px;margin:0 0 8px;letter-spacing:-.02em}p{margin:0}.xr-back{border:0;background:none;padding:0;color:var(--indigo);font-weight:650;cursor:pointer;margin-bottom:16px;font-size:14px}.xr-desc{color:var(--muted);font-size:14px;margin:-10px 0 20px;overflow-wrap:anywhere}.xr-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.xr-top h1{margin:0}.xr-step{background:#efedff;color:var(--indigo);padding:5px 9px;border-radius:14px;font-size:12px;white-space:nowrap;font-weight:700}
+    form{display:grid;gap:16px}.xr-field{display:grid;gap:6px}.xr-label{font-size:14px;font-weight:700}.xr-input,.xr-select,.xr-mail,.xr-pw{width:100%;height:44px;border:1px solid #d9dce6;border-radius:8px;background:#fff;min-width:0}.xr-input,.xr-select{padding:0 12px;color:var(--ink);outline:none}.xr-mail,.xr-pw{display:flex;align-items:center;overflow:hidden}.xr-mail input,.xr-pw input{border:0;outline:none;min-width:0;width:100%;height:100%;padding:0 12px;background:transparent;color:var(--ink)}.xr-domain{height:100%;display:flex;align-items:center;background:#f2f3f7;border-left:1px solid var(--line);padding:0 11px;font-size:13px;font-weight:650;white-space:nowrap}.xr-pw button{height:100%;width:44px;flex-shrink:0;border:0;background:transparent;cursor:pointer;color:#6b7280;padding:8px}.xr-pw svg{width:20px;height:20px;vertical-align:middle}.xr-input::placeholder,input::placeholder{color:#8c93a1}.xr-input:focus,.xr-select:focus,.xr-mail:focus-within,.xr-pw:focus-within{border-color:var(--indigo);box-shadow:0 0 0 3px #5143cc1c}.xr-button{border:1px solid var(--indigo);border-radius:8px;min-height:44px;background:var(--indigo);color:white;cursor:pointer;padding:9px 12px;font-weight:700;width:100%;transition:background .15s}.xr-button:hover:not(:disabled){background:#4537ba}.xr-button.secondary{background:#fff;color:var(--indigo)}.xr-button.secondary:hover:not(:disabled){background:#f5f3ff}.xr-button:disabled{cursor:not-allowed;opacity:.5}.xr-link{border:0;background:none;color:var(--indigo);font-weight:650;cursor:pointer;padding:4px 0}.xr-link.muted{color:var(--muted);font-weight:500;text-decoration:underline}.xr-center{text-align:center}.xr-footer{border-top:1px solid var(--line);padding-top:16px;margin-top:18px;text-align:center;font-size:14px}.xr-inline{display:flex;align-items:center;justify-content:space-between;gap:10px}.xr-hint{font-size:12px;color:var(--muted);line-height:1.5}.xr-notice{padding:10px 12px;border:1px solid #ddd9f4;border-radius:8px;background:#f7f6ff;color:#49416a;margin:0 0 17px;font-size:12px}.xr-message{font-size:13px;color:#555064;min-height:0;overflow-wrap:anywhere}.xr-message:not(:empty){padding:9px 10px;border-radius:6px;background:#f1effa;line-height:1.5}.xr-message[data-kind=error]:not(:empty){border:1px solid #b5aacd}.xr-status{display:grid;place-items:center}.xr-status h1{margin:10px 0}.xr-status .xr-desc{text-align:center;margin:0 0 20px}.xr-status-icon{border:2px solid var(--indigo);border-radius:50%;width:50px;height:50px;display:grid;place-items:center;color:var(--indigo);font-size:27px;font-weight:700}.xr-details{width:100%;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0 0 18px}.xr-details div{display:grid;grid-template-columns:100px 1fr;gap:10px;padding:11px 13px}.xr-details div+div{border-top:1px solid var(--line)}.xr-details span{color:var(--muted)}.xr-status-actions{width:100%;display:grid;gap:12px}.xr-roles{display:grid;gap:12px}.xr-role{display:flex;align-items:center;justify-content:space-between;text-align:left;border:1px solid var(--line);background:white;border-radius:10px;padding:17px;cursor:pointer;color:var(--ink);font-weight:700}.xr-role:hover{border-color:var(--indigo);background:#faf9ff}.xr-role small{display:block;color:var(--muted);font-weight:400;margin-top:2px}.xr-role b{color:var(--indigo)}.xr-tag{font-size:12px;color:var(--indigo);font-weight:700}.xr-tested{background:#f5f3ff;padding:10px;border-radius:8px;margin-top:15px;font-size:12px;color:#595477;word-break:break-word}.xr-testid{display:block;margin-top:3px}.xr-live-note{margin-top:15px;font-size:12px;color:var(--muted);text-align:center}
+    :focus-visible{outline:2px solid var(--indigo);outline-offset:3px}@media(max-width:520px){.xr-header{height:52px;padding:0 16px}.xr-main{padding:20px 14px;min-height:calc(100dvh - 52px);align-items:flex-start}.xr-card{padding:23px 19px;border-radius:12px;margin-top:12px}h1{font-size:23px}.xr-top{flex-wrap:wrap}.xr-domain{padding:0 7px;font-size:12px}.xr-step{white-space:normal}.xr-details div{grid-template-columns:84px 1fr}.xr-mode{font-size:11px}form{gap:13px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  </style>
+</head>
+<body>
+<header class="xr-header"><a class="xr-brand" id="brand" href="?demo=1" aria-label="X-Ray 처음으로"><span class="xr-logo" aria-hidden="true">×</span>X-Ray</a><span class="xr-mode" id="modeLabel"></span></header>
+<main class="xr-main" id="app" aria-live="off"></main>
+<noscript>이 페이지는 JavaScript가 필요합니다.</noscript>
+
+<script id="auth-model">
+'use strict';
+(function(root){
+  const DOMAIN='@yeonsung.ac.kr', DEMO_OTP='246810', DEMO_PASS='DemoXR2026!', DEMO_KEY='xray-auth-demo-v1';
+  const departments=[{id:'architecture',name:'건축과',demoCode:'XRAY-ARCH'},{id:'interior',name:'실내건축과',demoCode:'XRAY-INTERIOR'}];
+  const fail=(message)=>{throw new Error(message)};
+  function emailFromPrefix(value){const raw=String(value||'').trim().toLowerCase();const prefix=raw.endsWith(DOMAIN)?raw.slice(0,-DOMAIN.length):raw;if(!/^[a-z0-9][a-z0-9._+-]{0,63}$/.test(prefix))fail('학교 이메일 아이디를 확인해 주세요.');return prefix+DOMAIN;}
+  function publicAccount(a){return {email:a.email,name:a.name,role:a.role,department:a.department,status:a.status};}
+  function fixture(id,name,role,department,status){return {email:`${id}${DOMAIN}`,name,role,department,status};}
+  function fresh(){return {accounts:[fixture('demo-student','시연 수강생','student','architecture','approved'),fixture('demo-teacher','시연 교수자','teacher','architecture','approved'),fixture('demo-pending','승인 대기 교수자','teacher','architecture','pending'),fixture('demo-rejected','승인 거절 교수자','teacher','architecture','rejected')],preapproved:[{email:'demo-preapproved'+DOMAIN,department:'architecture'}],session:null};}
+  function createDemoAdapter(storage){
+    let db=fresh(),challenge=null;
+    if(storage){try{const saved=JSON.parse(storage.getItem(DEMO_KEY));if(saved&&Array.isArray(saved.accounts)&&Array.isArray(saved.preapproved))db=saved;}catch{}}
+    const save=()=>{try{storage?.setItem(DEMO_KEY,JSON.stringify(db))}catch{}};
+    function requireDemoEmail(email){const e=emailFromPrefix(email);if(!e.startsWith('demo-'))fail('시연에서는 demo-로 시작하는 가상 이메일만 사용할 수 있습니다.');return e;}
+    function requireRole(role){if(role!=='teacher'&&role!=='student')fail('계정 유형을 선택해 주세요.');}
+    return {
+      async departments(){return departments.map(({id,name})=>({id,name}));},
+      async sendOtp({email}){const e=requireDemoEmail(email);challenge={email:e,verified:false};return {demo:true};},
+      async verifyOtp({email,code}){const e=requireDemoEmail(email);if(!challenge||challenge.email!==e||String(code)!==DEMO_OTP)fail('시연 인증번호를 확인해 주세요.');challenge.verified=true;return {verified:true,verificationId:'demo-verified'};},
+      async register({role,email,name,department,departmentCode,password,verificationId}){requireRole(role);const e=requireDemoEmail(email);if(!challenge||!challenge.verified||challenge.email!==e||verificationId!=='demo-verified')fail('이메일 인증을 먼저 완료해 주세요.');if(db.accounts.some(a=>a.email===e))fail('이미 가입된 시연 이메일입니다.');if(!String(name||'').trim()||String(name).length>40)fail('시연용 이름을 확인해 주세요.');const dept=departments.find(d=>d.id===department);if(!dept||departmentCode!==dept.demoCode)fail('학과 인증코드를 확인해 주세요.');if(password!==DEMO_PASS)fail('시연에서는 안내된 테스트용 비밀번호만 사용해 주세요.');const preapproved=db.preapproved.some(a=>a.email===e&&a.department===department);const status=role==='student'||preapproved?'approved':'pending';const a={email:e,name:String(name).trim(),role,department,status};db.accounts.push(a);challenge=null;db.session=role==='teacher'?e:null;save();return publicAccount(a);},
+      async login({role,email,password}){requireRole(role);const e=requireDemoEmail(email);const a=db.accounts.find(row=>row.email===e&&row.role===role);if(!a||password!==DEMO_PASS)fail('시연 계정 또는 비밀번호가 일치하지 않습니다.');db.session=e;save();return publicAccount(a);},
+      async status(){const a=db.accounts.find(row=>row.email===db.session);if(!a)fail('로그인 후 승인 상태를 확인해 주세요.');return publicAccount(a);},
+      async logout(){db.session=null;save();},
+      async reset(){db=fresh();challenge=null;save();},
+      async recover(){fail('비밀번호 재설정은 이번 시연 범위가 아닙니다. 테스트용 비밀번호를 사용하세요.');}
+    };
+  }
+  root.XRayAuthModel={DOMAIN,DEMO_OTP,DEMO_PASS,departments,emailFromPrefix,createDemoAdapter};
+})(globalThis);
+</script>
+<script id="auth-ui">
+'use strict';
+(function(){
+  const M=window.XRayAuthModel, params=new URLSearchParams(location.search), demo=params.get('demo')==='1';
+  const supplied=window.XRayAuthAdapter;let demoStore=null;try{demoStore=sessionStorage}catch{};
+  const adapter=demo?M.createDemoAdapter(demoStore):supplied;
+  const app=document.getElementById('app'), modeLabel=document.getElementById('modeLabel');
+  const activeRole=['teacher','student'].includes(params.get('role'))?params.get('role'):null;
+  let role=activeRole,view=role?'login':'home',email='',verified=false,verificationId='',account=null,busy=false,otpSent=false;
+  const esc=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const roleText=()=>role==='teacher'?'교수자':'수강생';
+  const checkAdapter=()=>{if(!adapter)throw new Error('실제 인증 모듈이 연결되지 않았습니다. 시연 모드로 확인해 주세요.');return adapter};
+  const emailField=(value='')=>`<label class="xr-field"><span class="xr-label">학교 이메일</span><span class="xr-mail"><input type="text" id="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="이메일 아이디" value="${esc(value.replace(M.DOMAIN,''))}" required aria-label="학교 이메일 아이디"><span class="xr-domain">${M.DOMAIN}</span></span></label>`;
+  const eye=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12 18.5 18.5 12 18.5 2 12 2 12Z"/><circle cx="12" cy="12" r="2.7"/></svg>`;
+  const pwField=(id,label,auto)=>`<label class="xr-field"><span class="xr-label">${label}</span><span class="xr-pw"><input id="${id}" type="password" autocomplete="${auto}" placeholder="${label} 입력" required><button type="button" data-pw="${id}" aria-label="비밀번호 표시">${eye}</button></span></label>`;
+  const message=`<p class="xr-message" id="message" role="status" aria-live="polite"></p>`;
+  const demoInfo=()=>demo?`<aside class="xr-notice">시연용 인증 · 실제 이메일은 발송되지 않습니다. 가상 계정만 입력하세요.<br>비밀번호: <b>${M.DEMO_PASS}</b></aside>`:!adapter?`<aside class="xr-notice">인증 모듈 미연결 · 화면 검토용입니다. 실제 로그인 및 가입은 사용할 수 없습니다.</aside>`:'';
+  const btn=(text,action,secondary=false)=>`<button type="button" class="xr-button${secondary?' secondary':''}" data-action="${action}">${text}</button>`;
+  const setMessage=(text,kind='info')=>{const el=document.getElementById('message');if(el){el.textContent=text;el.dataset.kind=kind;}};
+  const go=(next)=>{view=next;render();window.scrollTo(0,0);};
+  const resetFlow=()=>{email='';verified=false;verificationId='';otpSent=false;};
+  function choose(r){role=r;resetFlow();go('login');}
+  function home(){role=null;account=null;resetFlow();go('home')}
+  function statusPage(){
+    const pending=account?.status==='pending',rejected=account?.status==='rejected',approved=account?.status==='approved';
+    const title=pending?'교수자 승인 대기 중':rejected?'교수자 가입 승인 거절':approved?'교수자 승인 완료':'승인 상태 확인 필요';
+    const detail=pending?'학과장의 승인이 완료되면 교수자 기능을 이용할 수 있습니다.':rejected?'소속 학과에 문의하세요. 교수자 권한이 부여되지 않았습니다.':approved?'교수자 계정의 승인이 완료되었습니다.':'현재 상태를 다시 확인해 주세요.';
+    const department=M.departments.find(d=>d.id===account?.department)?.name||account?.department||'미확인';
+    return `<div class="xr-status"><div class="xr-status-icon" aria-hidden="true">${pending?'◷':rejected?'×':approved?'✓':'?'}</div><h1>${title}</h1><p class="xr-desc">${detail}</p><div class="xr-details"><div><span>소속</span><b>연성대학교 ${esc(department)}</b></div><div><span>승인 상태</span><b>${pending?'승인 대기':rejected?'승인 거절':approved?'승인 완료':'확인 필요'}</b></div></div><div class="xr-status-actions">${approved?btn('교수자 화면으로','enter'):btn('승인 상태 확인','refresh')}${message}<button type="button" class="xr-link" data-action="logout">로그아웃</button></div></div>`;
+  }
+  function render(){
+    modeLabel.textContent=demo?'로컬 인증 시연':adapter?'':'인증 미연결';
+    const brand=document.getElementById('brand');brand.href=demo?'?demo=1':'?';
+    let body='';
+    if(view==='home'){body=`<h1>로그인 · 회원가입</h1><p class="xr-desc">이용할 계정 유형을 선택하세요.</p>${demoInfo()}<div class="xr-roles"><button class="xr-role" data-action="teacher"><span>교수자<small>강의 관리 및 이해도 확인</small></span><b>→</b></button><button class="xr-role" data-action="student"><span>수강생<small>강의 참여 및 이해도 응답</small></span><b>→</b></button></div>${!demo&&!adapter?'<div class="xr-footer"><a href="?demo=1">별도의 시연 모드 열기</a></div>':''}`;}
+    if(view==='login'){body=`<button class="xr-back" data-action="home">← 뒤로 가기</button><h1>${roleText()} 로그인</h1>${demoInfo()}<form id="loginForm">${emailField(email)}${pwField('password','비밀번호','current-password')}${message}<button class="xr-button" type="submit">로그인</button><button type="button" class="xr-link muted" data-action="recover">비밀번호 찾기</button></form><div class="xr-footer">처음이신가요? <button class="xr-link" data-action="signup">회원가입</button></div>${demo?`<div class="xr-tested">테스트 계정<span class="xr-testid">${role==='teacher'?'demo-teacher (승인), demo-pending (대기), demo-rejected (거절)':'demo-student'}</span></div>`:''}`;}
+    if(view==='email'){body=`<div class="xr-top"><h1>${roleText()} 회원가입</h1><span class="xr-step">1 / 2</span></div><p class="xr-desc">학교 이메일 인증</p>${demoInfo()}<form id="emailForm">${emailField(email)}${btn('인증번호 발송','send',true)}<label class="xr-field"><span class="xr-label">인증번호</span><input class="xr-input" id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6자리 인증번호" ${otpSent?'':'disabled'}></label><button type="button" class="xr-button secondary" data-action="verify" ${otpSent?'':'disabled'}>인증 확인</button>${message}<div class="xr-inline"><span class="xr-hint" id="verifiedLabel">${verified?'이메일 인증 완료':''}</span><button type="button" class="xr-link muted" data-action="send" ${otpSent?'':'disabled'}>인증번호 재발송</button></div><button type="submit" class="xr-button" ${verified?'':'disabled'}>다음</button><button class="xr-link" type="button" data-action="login">이전</button></form>`;}
+    if(view==='details'){body=`<div class="xr-top"><h1>${roleText()} 회원가입</h1><span class="xr-step">2 / 2</span></div><p class="xr-desc">✓ 학교 이메일 인증 완료</p>${demoInfo()}<form id="registerForm"><label class="xr-field"><span class="xr-label">이름</span><input class="xr-input" id="name" autocomplete="name" maxlength="40" placeholder="이름 입력" required></label><label class="xr-field"><span class="xr-label">소속 학과</span><select class="xr-select" id="department" required><option value="">학과 선택</option></select></label><label class="xr-field"><span class="xr-label">학과 인증코드</span><input class="xr-input" id="departmentCode" autocomplete="off" placeholder="인증코드 입력" required></label>${pwField('newPassword','비밀번호','new-password')}${pwField('confirmPassword','비밀번호 확인','new-password')}${role==='teacher'?'<p class="xr-hint">사전 승인된 교수자는 자동 승인되며, 그 외에는 학과장 승인 후 이용할 수 있습니다.</p>':''}${demo?'<p class="xr-hint">시연 학과 코드: 건축과 XRAY-ARCH, 실내건축과 XRAY-INTERIOR</p>':''}${message}<button type="submit" class="xr-button">${role==='teacher'?'가입 신청':'가입하기'}</button><button class="xr-link" type="button" data-action="email">이전</button></form>`;}
+    if(view==='status')body=statusPage();
+    if(view==='complete'){body=`<div class="xr-status"><div class="xr-status-icon" aria-hidden="true">✓</div><h1>회원가입 완료</h1><p class="xr-desc">수강생 계정이 ${demo?'시연용으로 ':''}생성되었습니다.</p><div class="xr-status-actions">${btn('로그인 화면으로','login')}</div></div>`;}
+    if(view==='entered'){body=`<div class="xr-status"><div class="xr-status-icon" aria-hidden="true">✓</div><h1>${roleText()} 로그인 ${demo?'시연':'완료'}</h1><p class="xr-desc">${esc(account?.name||'')}님, ${demo?'가상 계정의 화면 이동을 확인했습니다.':'로그인되었습니다.'}</p><p class="xr-notice">${demo?'시연용 상태이며 실제 서비스 권한을 인증하지 않습니다.':'서비스 이동 경로는 팀 프로젝트에서 연결합니다.'}</p><div class="xr-status-actions">${btn('로그아웃','logout')}${message}</div></div>`;}
+    app.innerHTML=`<section class="xr-card ${view==='details'?'wide':''}" aria-label="X-Ray 인증 화면">${body}</section>`;
+    if(view==='details')loadDepartments();
+    setBusy(false);
+  }
+  async function loadDepartments(){const list=document.getElementById('department');if(!list)return;try{const ds=await checkAdapter().departments();if(!list.isConnected)return;for(const d of ds){const opt=document.createElement('option');opt.value=d.id;opt.textContent=d.name;list.append(opt)}}catch(e){setMessage(e.message,'error')}}
+  function setBusy(on){busy=on;for(const b of app.querySelectorAll('button')){if(on){b.dataset.wasDisabled=b.disabled?'1':'0';b.disabled=true;}else if(b.dataset.wasDisabled!==undefined){b.disabled=b.dataset.wasDisabled==='1';delete b.dataset.wasDisabled;}}}
+  async function run(fn){if(busy)return;setBusy(true);try{await fn()}catch(e){setMessage(e.message||'요청을 처리하지 못했습니다.','error')}finally{setBusy(false)}}
+  function actualEmail(){return M.emailFromPrefix(document.getElementById('email').value)}
+  function routeAccount(a){if(!a||a.role!==role||typeof a.email!=='string')throw new Error('계정 권한을 확인할 수 없습니다.');account=a;if(role==='teacher'&&a.status!=='approved'){go('status');return;}if(a.status!=='approved')throw new Error('아직 이용할 수 없는 계정입니다.');const result={email:a.email,name:a.name,role:a.role,department:a.department,status:a.status};if(demo&&typeof window.XRayAuthOnDemoLogin==='function'){window.XRayAuthOnDemoLogin({...result,demo:true});return;}if(!demo&&typeof window.XRayAuthOnLogin==='function'){window.XRayAuthOnLogin(result);return;}go('entered');}
+  app.addEventListener('click',e=>{const pw=e.target.closest('[data-pw]');if(pw){const i=document.getElementById(pw.dataset.pw);i.type=i.type==='password'?'text':'password';pw.setAttribute('aria-label',i.type==='password'?'비밀번호 표시':'비밀번호 숨기기');return;}const b=e.target.closest('[data-action]');if(!b||b.disabled)return;const action=b.dataset.action;
+    if(action==='teacher'||action==='student'){choose(action);return}if(action==='home'){home();return}if(action==='signup'){resetFlow();go('email');return}if(action==='email'||action==='login'){go(action);return}
+    if(action==='send')run(async()=>{const e=actualEmail();await checkAdapter().sendOtp({email:e});email=e;otpSent=true;verified=false;verificationId='';go('email');setMessage(demo?`시연 인증번호: ${M.DEMO_OTP} (메일 발송 없음)`:'인증번호를 발송했습니다.');});
+    if(action==='verify')run(async()=>{const e=actualEmail(),code=document.getElementById('otp').value.trim();if(e!==email)throw new Error('이메일이 변경되었습니다. 인증번호를 다시 발송해 주세요.');if(!/^\d{6}$/.test(code))throw new Error('6자리 인증번호를 입력해 주세요.');const result=await checkAdapter().verifyOtp({email:e,code});if(!result?.verified||!result.verificationId)throw new Error('이메일 인증이 확인되지 않았습니다.');verified=true;verificationId=result.verificationId;go('email');setMessage('이메일 인증 완료');});
+    if(action==='refresh')run(async()=>{const a=await checkAdapter().status();if(a.role!==role)throw new Error('계정 권한을 확인할 수 없습니다.');account=a;go('status');setMessage('승인 상태를 확인했습니다.');});
+    if(action==='enter')run(async()=>{const a=await checkAdapter().status();routeAccount(a);});
+    if(action==='logout')run(async()=>{await checkAdapter().logout();account=null;resetFlow();go('login');});
+    if(action==='recover')run(async()=>{if(demo)throw new Error('시연용 비밀번호: '+M.DEMO_PASS);throw new Error('비밀번호 재설정 기능은 아직 연결되지 않았습니다.');});
+  });
+  app.addEventListener('input',e=>{if(view==='email'&&e.target.id==='email'){const next=String(e.target.value).trim().toLowerCase();if(next!==email.replace(M.DOMAIN,'')){verified=false;otpSent=false;verificationId='';document.getElementById('otp').disabled=true;app.querySelector('[data-action=verify]').disabled=true;app.querySelector('button[type=submit]').disabled=true;document.getElementById('verifiedLabel').textContent='';setMessage('');}}});
+  app.addEventListener('submit',e=>{e.preventDefault();const id=e.target.id;
+    if(id==='loginForm')run(async()=>{const e=actualEmail(),password=document.getElementById('password').value;const a=await checkAdapter().login({role,email:e,password});routeAccount(a);});
+    if(id==='emailForm'){if(verified){go('details')}else setMessage('이메일 인증을 먼저 완료해 주세요.','error');}
+    if(id==='registerForm')run(async()=>{if(!verified||!verificationId)throw new Error('이메일 인증을 먼저 완료해 주세요.');const password=document.getElementById('newPassword').value,confirm=document.getElementById('confirmPassword').value;if(password!==confirm)throw new Error('비밀번호가 일치하지 않습니다.');const a=await checkAdapter().register({role,email,name:document.getElementById('name').value.trim(),department:document.getElementById('department').value,departmentCode:document.getElementById('departmentCode').value.trim(),password,verificationId});if(!a||a.role!==role)throw new Error('가입 결과를 확인할 수 없습니다.');account=a;resetFlow();if(role==='teacher'){go('status')}else if(a.status==='approved'){go('complete')}else{throw new Error('수강생 가입 상태를 확인해 주세요.')}});
+  });
+  render();
+})();
+</script>
+</body>
+</html>

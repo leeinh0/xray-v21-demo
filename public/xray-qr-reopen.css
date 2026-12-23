@@ -1,0 +1,8 @@
+/* 기존 LMS/QR 영역 한정. QR UI 닫기와 출석 종료는 독립. */
+#app #qrbox[hidden],#app .xjt-option[hidden],#app [data-xqr-hide][hidden],#app .xqr-reopen[hidden],#app .xqr-reopen [hidden]{display:none!important}
+.xqr-reopen{margin:16px 0 4px;padding:16px;border:1px solid var(--border,#e2e5ed);border-radius:10px;background:#fff;min-width:0}
+.xqr-info{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}.xqr-info h3{margin:0}.xqr-status{font-weight:650;color:#645c85;background:#efedf8;border-radius:6px;padding:5px 8px;font-size:12px}
+.xqr-reopen p{font-size:13px;line-height:1.55}.xqr-content canvas{width:min(220px,100%);height:auto;aspect-ratio:1;image-rendering:pixelated;flex-shrink:0}.xqr-content>div{min-width:0;flex:1}.xqr-content a{overflow-wrap:anywhere}
+@media(max-width:600px){.xqr-reopen{padding:12px}.xqr-content{flex-direction:column;align-items:flex-start}.xqr-content>div{width:100%}.xqr-content canvas{align-self:center}}
+#app .xjt-grid:has(>.xjt-option[hidden]){grid-template-columns:minmax(0,1fr)}
+.xqr-state-note{color:var(--muted,#728095);font-size:12px;flex-basis:100%}
