@@ -1,0 +1,8 @@
+node_modules/
+.vercel/
+.env
+.env.*
+data/local-demo.json
+data/*.tmp
+runtime/
+*.log
