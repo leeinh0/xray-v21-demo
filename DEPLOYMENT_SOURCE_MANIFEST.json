@@ -1,0 +1,158 @@
+[
+  {
+    "path": "api/handler.js",
+    "sha1": "581f60db4f6d039c3759575383e52bcb8c1c8b8d"
+  },
+  {
+    "path": "data/seed-graph.json",
+    "sha1": "96c2f3f869e53b9e9a60085ff03efe2d0bc280d2"
+  },
+  {
+    "path": "lms.cjs",
+    "sha1": "9323add7e234f177ac269024fbb62ac45e377a6d"
+  },
+  {
+    "path": "package.json",
+    "sha1": "60bc6c840d834f94a8462835ef97ef35bac4de58"
+  },
+  {
+    "path": "public/admin-login.html",
+    "sha1": "48eeb9d885c73b82c40b81513517f5dd64e134d1"
+  },
+  {
+    "path": "public/auth-preview.html",
+    "sha1": "8a5490f487370f851b04e42d1c617f11a6ee61c3"
+  },
+  {
+    "path": "public/auth.html",
+    "sha1": "c15623985bd97cc72bdc4b36424a8079cc947bb1"
+  },
+  {
+    "path": "public/demo.html",
+    "sha1": "a879e447ba9377a346a46d82c0fe736e00662b14"
+  },
+  {
+    "path": "public/index.html",
+    "sha1": "12b50c1a0b189688cc079ff05354ba98a261420d"
+  },
+  {
+    "path": "public/legacy.html",
+    "sha1": "03f1760e95a25510b05014ba92fa681eb8fb86f4"
+  },
+  {
+    "path": "public/lms-api.js",
+    "sha1": "c3f0345c4242279c5be8ed3ea73bbab09ccb3094"
+  },
+  {
+    "path": "public/lms-ui.js",
+    "sha1": "5f204d71a82c34c806e791b8b31ec7d89b98a8d2"
+  },
+  {
+    "path": "public/lms.css",
+    "sha1": "1795014fba9c78920467b82cae034137bb1abad3"
+  },
+  {
+    "path": "public/lms.html",
+    "sha1": "dad7e022f2e9593ff3b2b30b634bca89b95850fe"
+  },
+  {
+    "path": "public/student-controller.js",
+    "sha1": "4de2e749ee98892556a2e6f3f0810c0adac06384"
+  },
+  {
+    "path": "public/student.html",
+    "sha1": "ac051013ac4224173b3a4b944c059661a35d279b"
+  },
+  {
+    "path": "public/teacher.html",
+    "sha1": "a45f1ae7ef879ddc16c8193147e852be35b368b3"
+  },
+  {
+    "path": "public/xray-demo.js",
+    "sha1": "fcdd396f77ce41d52734eaf665dc95cd49929fe0"
+  },
+  {
+    "path": "public/xray-join-student.css",
+    "sha1": "4ed5ebba64d44c24047a27e900330d4064c25a0c"
+  },
+  {
+    "path": "public/xray-join-student.js",
+    "sha1": "f4880f1f635bbab3a40bcefe8cb17044b309d5a0"
+  },
+  {
+    "path": "public/xray-join-teacher.css",
+    "sha1": "c39a3658f1938702aed20748e57d93782f699027"
+  },
+  {
+    "path": "public/xray-join-teacher.js",
+    "sha1": "8d58895e7677904c4a1eab9e2a00219c629edcc1"
+  },
+  {
+    "path": "public/xray-map.css",
+    "sha1": "f7b6e18ce6515d373df3fd6ee341677a68a27f06"
+  },
+  {
+    "path": "public/xray-map.js",
+    "sha1": "f9438a278902d9d444effb29e08b53ce0779450e"
+  },
+  {
+    "path": "public/xray-qr-reopen-vendor.js",
+    "sha1": "6b0a8800595250438c70a2197f4f4a3dd63715f0"
+  },
+  {
+    "path": "public/xray-qr-reopen.css",
+    "sha1": "7ab3264199bfa0659063b2069d3300f634736bd1"
+  },
+  {
+    "path": "public/xray-qr-reopen.js",
+    "sha1": "6d10a8b4a6776c58e597fae79a6a7359dca65cc9"
+  },
+  {
+    "path": "vendor/QRCode/QR8bitByte.js",
+    "sha1": "a00a9988e826be4f7f57e050cae9a17f09220321"
+  },
+  {
+    "path": "vendor/QRCode/QRBitBuffer.js",
+    "sha1": "3436c404fb9a3f72db8b59627e98d00f69d5a144"
+  },
+  {
+    "path": "vendor/QRCode/QRErrorCorrectLevel.js",
+    "sha1": "724cd0992afa759a2c0df6346670b41ae5b1c680"
+  },
+  {
+    "path": "vendor/QRCode/QRMaskPattern.js",
+    "sha1": "2312faeca2e1791b6aa50d22bd3461b4851a06db"
+  },
+  {
+    "path": "vendor/QRCode/QRMath.js",
+    "sha1": "4459f7aec472fed9ab0e6f9697905d34f2c65f67"
+  },
+  {
+    "path": "vendor/QRCode/QRMode.js",
+    "sha1": "7bdc08aafd07ed900dd61de23b25a581ac569bc8"
+  },
+  {
+    "path": "vendor/QRCode/QRPolynomial.js",
+    "sha1": "8dd9f1f6b941c626a205726b9bd416c0ab505534"
+  },
+  {
+    "path": "vendor/QRCode/QRRSBlock.js",
+    "sha1": "4fe3669ba802caf3b73984f0c56601e3bda9fb36"
+  },
+  {
+    "path": "vendor/QRCode/QRUtil.js",
+    "sha1": "2847d5273a4ddd55882adc5b9ee171ad436dee84"
+  },
+  {
+    "path": "vendor/QRCode/index.js",
+    "sha1": "44425b42677af7169bdb92e680aa3f22f1b68a08"
+  },
+  {
+    "path": "vendor/qrcode-terminal-LICENSE.txt",
+    "sha1": "5a73f7df836211d62ea50414ac906bdb27d0e65b"
+  },
+  {
+    "path": "vercel.json",
+    "sha1": "931f107c85590afd9259add329a80b6bc7d06cbd"
+  }
+]
