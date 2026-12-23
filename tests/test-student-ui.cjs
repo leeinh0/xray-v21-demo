@@ -1,0 +1,21 @@
+'use strict';
+const assert=require('node:assert/strict'),path=require('node:path');
+require(path.resolve(__dirname,'../public/xray-join-student.js'));
+const {card,bind}=globalThis.XRayJoinStudent;
+(async()=>{
+ assert(card().includes('data-xjs-form'));
+ assert(!card().includes('data-course='));
+ assert(card({course:'a\"',week:'b'}).includes('data-course="a&quot;"'));
+ assert(card({course:'a',week:'b'}).includes('data-week="b"'));
+ const events={},app={dataset:{},addEventListener:(name,fn)=>{assert(!events[name]);events[name]=fn}};
+ let request=null,nav=null,reject=false;
+ const error={},button={},input={value:'',focus(){}},form={dataset:{course:'a',week:'b'},querySelector:sel=>sel.includes('error')?error:sel.includes('code')?input:button};
+ const e={target:{closest:()=>form},preventDefault(){}};
+ const handlers={api:async(op,b)=>{request={op,b};if(reject)throw Error('코드가 종료되었습니다.');return {course:'a',week:'b',access:true}},navigate:(...x)=>{nav=x}};
+ bind(app,handlers);bind(app,handlers);
+ input.value='123';await events.submit(e);assert(!request);assert(error.textContent.includes('6자리'));
+ input.value='001234';await events.submit(e);assert.deepEqual(request,{op:'joinCode',b:{code:'001234',course:'a',week:'b'}});assert.deepEqual(nav,['a','b']);
+ reject=true;nav=null;await events.submit(e);assert.equal(nav,null);assert.equal(error.textContent,'코드가 종료되었습니다.');assert.equal(button.disabled,false);
+ form.dataset={};reject=false;await events.submit(e);assert.deepEqual(request.b,{code:'001234'});
+ console.log('PASS student UI markup, scoped/global form, leading zero, error handling, duplicate binding (DOM mock).');
+})().catch(e=>{console.error(e);process.exitCode=1});

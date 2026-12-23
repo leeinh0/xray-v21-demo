@@ -1,0 +1,20 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict');
+const temp=fs.mkdtempSync(path.join(os.tmpdir(),'xray-http-'));
+process.env.PORT='0';process.env.XRAY_DATA_FILE=path.join(temp,'local.json');
+const server=require('../serve.cjs');
+server.on('listening',async()=>{try{
+ const base='http://127.0.0.1:'+server.address().port;
+ const get=async(file,status=200)=>{const r=await fetch(base+file);assert.equal(r.status,status);return r.text()};
+ const post=async(b,token,status=200)=>{const r=await fetch(base+'/api',{method:'POST',headers:{'Content-Type':'application/json',...token&&{Authorization:'Bearer '+token}},body:JSON.stringify(b)});assert.equal(r.status,status);return (await r.json()).data};
+ assert((await get('/')).includes('auth.html?role=teacher'));
+ for(const f of ['/teacher.html','/student.html','/demo.html','/lms.html','/lms-ui.js','/lms-api.js','/auth.html','/admin-login.html'])await get(f);
+ await get('/data/local-demo.json',404);await get('/lms.cjs',404);
+ const t=await post({op:'login',role:'teacher',email:'demo-teacher@yeonsung.ac.kr',password:'DemoXR2026!'});const s=await post({op:'login',role:'student',email:'demo-student@yeonsung.ac.kr',password:'DemoXR2026!'});
+ await post({op:'dashboard'},null,401);
+ const d=await post({op:'dashboard'},t.token);const course=d.courses[0].id,week=d.courses[0].weeks[2].id;
+ const st=await post({op:'qrStart',course,week},t.token);
+ await post({op:'joinQr',course,week,nonce:st.qr},s.token);
+ const state=await post({op:'week',course,week},s.token);assert.equal(state.attendance,'present');assert(state.access);
+ console.log('PASS HTTP routing, authorization, and separate HTTP sessions');
+ }catch(e){console.error(e);process.exitCode=1}finally{server.close();fs.rmSync(temp,{recursive:true,force:true})}});

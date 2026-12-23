@@ -1,0 +1,26 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+const root=path.resolve(process.argv[2]||'.');
+const {createLms}=require(path.join(root,'lms.cjs'));
+const dir=fs.mkdtempSync(path.join(os.tmpdir(),'xray-join-')),file=path.join(dir,'test.json');
+const l=createLms(file);let count=0;
+const run=(op,b={},t)=>l.dispatch(op,b,t),test=(name,fn)=>{fn();console.log('PASS',++count,name)};
+const login=(role,local)=>run('login',{role,email:local+'@yeonsung.ac.kr',password:'DemoXR2026!'}).token;
+const t=login('teacher','demo-teacher'),s=login('student','demo-student'),s2=login('student','demo-student2'),pending=login('teacher','demo-pending');
+const c=run('dashboard',{},t).courses[0],b={course:c.id,week:c.weeks[2].id},future={course:c.id,week:c.weeks[3].id};
+const view=(t,b0=b)=>run('week',b0,t);
+let pre,other,code,nonce,second;
+try{
+ test('prepare valid code and QR; no student permission or leakage',()=>{pre=run('prepareJoin',b,t);assert.equal(pre.state,'waiting');assert.match(pre.code,/^\d{6}$/);assert(pre.matrix.length>20);nonce=new URL(pre.href).searchParams.get('qr');code=pre.code;assert.throws(()=>run('prepareJoin',b,s));assert.throws(()=>run('prepareJoin',b,pending));assert.equal(view(s).qr,null);assert.equal(view(s).joinCode,undefined);assert.equal(view(s).access,false)});
+ test('preparation is stable; future week code is distinct and locked',()=>{other=run('prepareJoin',future,t);assert.equal(other.state,'locked');assert.notEqual(other.code,code);assert.equal(run('prepareJoin',b,t).code,code);assert.equal(run('prepareJoin',b,t).href,pre.href);assert.throws(()=>run('qrStart',future,t));assert.throws(()=>run('joinCode',{code:other.code},s2))});
+ test('both methods reject before start',()=>{assert.throws(()=>run('joinQr',{...b,nonce},s));assert.throws(()=>run('joinCode',{code},s));assert.equal(view(s).attendance,'none')});
+ test('start reuses previously displayed QR and code',()=>{const started=run('qrStart',b,t);assert.equal(started.qr,nonce);assert.equal(run('prepareJoin',b,t).code,code);assert.equal(run('prepareJoin',b,t).state,'qr')});
+ test('wrong role, unknown session, malformed and scoped mismatch denied',()=>{assert.throws(()=>run('joinCode',{code},t));assert.throws(()=>run('joinCode',{code},pending));assert.throws(()=>run('joinCode',{code}));assert.throws(()=>run('joinCode',{code:'12345'},s));assert.throws(()=>run('joinCode',{...future,code},s));assert.throws(()=>run('joinCode',{course:b.course,code},s));assert.throws(()=>run('joinCode',{code:other.code},s));assert.equal(view(s).attendance,'none')});
+ test('code resolves exact course/week and shares QR attendance',()=>{const r=run('joinCode',{code},s);assert.deepEqual(r,{...b,access:true});assert.equal(view(s).attendance,'present');const first=view(t).roster.find(x=>x.email==='demo-student@yeonsung.ac.kr').at;run('joinQr',{...b,nonce},s);run('joinCode',{...b,code},s);assert.equal(view(t).roster.filter(x=>x.status==='present').length,1);assert.equal(view(t).roster.find(x=>x.email==='demo-student@yeonsung.ac.kr').at,first)});
+ test('non-enrolled student cannot use another course code',()=>{const course=run('courseCreate',{title:'비공개 강의',grade:1,section:'B',auto:false},t),week=run('weekCreate',{course,number:1,title:'테스트',date:'2000-01-01'},t);second={course,week};const p=run('prepareJoin',second,t);assert.notEqual(p.code,code);run('qrStart',second,t);assert.throws(()=>run('joinCode',{code:p.code},s2));assert.throws(()=>run('joinQr',{...second,nonce:new URL(p.href).searchParams.get('qr')},s2));assert.throws(()=>run('prepareJoin',second,s2))});
+ test('kicked user cannot rejoin using either method',()=>{run('kick',{...b,email:'demo-student@yeonsung.ac.kr'},t);assert.throws(()=>run('joinQr',{...b,nonce},s));assert.throws(()=>run('joinCode',{code},s));assert.equal(view(s).access,false)});
+ test('stop invalidates both; existing late approval remains',()=>{run('qrStop',b,t);assert.throws(()=>run('prepareJoin',b,t));assert.throws(()=>run('joinQr',{...b,nonce},s2));assert.throws(()=>run('joinCode',{code},s2));run('late',b,s2);assert.equal(view(s2).access,false);run('attendance',{...b,email:'demo-student2@yeonsung.ac.kr',status:'late',decision:true},t);assert.equal(view(s2).access,true);assert.equal(view(s2).attendance,'late');run('finish',b,t);assert.throws(()=>run('joinCode',{code},s2));assert.equal(view(s2).state,'ended')});
+ test('manual unlock enables preparation only; finish clears unused credentials',()=>{run('weekSchedule',{...future,manual:true},t);assert.equal(run('prepareJoin',future,t).state,'waiting');assert.equal(run('prepareJoin',future,t).code,other.code);run('qrStart',future,t);const r=run('joinCode',{...future,code:other.code},s2);assert(r.access);run('finish',future,t);const data=JSON.parse(fs.readFileSync(file));const w=data.courses.find(c=>c.id===future.course).weeks.find(w=>w.id===future.week);assert.equal(w.qr,null);assert.equal(w.joinCode,null)});
+ test('repeated guesses rate-limited with HTTP status 429',()=>{for(let i=0;i<8;i++)assert.throws(()=>run('joinCode',{code:'x'},s2));assert.throws(()=>run('joinCode',{code:'x'},s2),e=>e.status===429)});
+ console.log(count+' new entry scenario groups passed.');
+}finally{fs.rmSync(dir,{recursive:true,force:true})}
